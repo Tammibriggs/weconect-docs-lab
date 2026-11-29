@@ -1462,28 +1462,12 @@ I asked why each guide's code was one block. Claude Code had chosen one block fo
 - **Me:** asked why the code was one block, whether Google's style guide sets a length for code blocks, why `.mjs`, and whether a how-to needs file names and a run step; chose steps, direct `fetch` calls, and no setup.
 - **Claude Code:** explained that one block had been a choice for the test; checked Diátaxis, Google's style guide and its Technical Writing Two course, and how Node runs a `.js` file that uses `await` outside a function; rewrote both guides and the test rule; ran the breaks and checks; and updated the docs.
 
-## Post and portfolio ideas
+### 2026-11-29: The post ideas removed
 
-- Testing my own API before documenting it turned up 23 problems, including search leaking every user's encrypted password.
-- Characterization tests: how to document an API exactly as it behaves, with evidence for every example.
-- One command, no database to install: testing an Express API with MongoDB in memory.
-- Moving two repos into one without losing history, and why docs belong in the same repo as the code.
-- How technical writers actually test APIs, and where code fits in.
-- One spec, two audiences: publishing a public API reference from a spec with internal endpoints, and the Redocly gotcha I hit.
-- My characterization tests caught a regression I'd never have looked for: an `async` middleware that turned a `500` into a server crash.
-- One long word broke every page: auditing my own frontend with headless Chrome and axe, with before and after screenshots (`web/redesign/`).
-- Why "403 means sign out" is wrong for this API, and what that teaches about documenting status codes.
-- A missing brace in a Postman variable found a Mongoose quirk: any 12-character string is a valid ObjectId.
-- Why my first public version is 1.0.0 and my changelog starts at 0.1.0: semantic versioning before and after you publish.
-- My docs theme made up examples, so I hid them: every example in my reference comes from a real response (Docusaurus swizzling).
-- My linter passed an example that contradicted its own schema: why warnings don't fail a build, and what `recommended-strict` changes.
-- Netlify could have skipped my docs when the spec changed: base directories and the `ignore` command.
-- Why a response validator can't tell you a documented field is never returned, and what can: one response versus all of them.
-- A password can leak through a passing contract test: why schemas are open by default, and three ways to close the gap without closing the schema.
-- A duplicate `operationId` removed a page from my docs, and the build still passed.
-- Five API changes that made my docs wrong, including anyone being able to delete any post, and my schema checks passed all of them.
-- My API could have started returning passwords and every contract test would still have passed. What that taught me about open schemas, and the check that closes the gap at test time only.
-- A fuzzer found an undocumented `500` that my 183 hand-written cases missed, in 15 seconds, and I still kept it out of CI: what each kind of test can and can't see.
-- My docs test passed while my quickstart was broken: Doc Detective fills in `$VARIABLES` itself, so a quoting mistake every reader would hit never reached the shell. One character pair, `${}`, fixed it.
-- No users, no support tickets: how I chose my first how-to guides by reviewing what Bluesky, Mastodon and X document, and why X's timeline needs no guide for author names when mine does.
-- My first how-to guide was one 60-line code block, because that was easiest to test. How I split it into steps a skimming reader can copy, without untested snippets.
+Removed this file's "Post and portfolio ideas" section, 23 ideas that Claude Code had added since the project began, and the two lines in `CLAUDE.md` that told it to keep adding them. The step-by-step posts in the Phases table are unchanged.
+
+**Decision (mine):** remove them. "I haven't approved them. They are AI suggestions."
+
+**Who did what**
+- **Me:** pointed out that the ideas weren't mine or approved, and agreed to remove them.
+- **Claude Code:** had written the list and recommended posts from it as if it were mine; noticed that it was public, proposed removing it, and made the change.
