@@ -85,7 +85,7 @@ Any of these accepts `PORT=<port>` to avoid a server already on 8800, such as `n
 - A problem takes real effort to solve, or a claim turns out to be wrong and is corrected.
 - Before ending a session that included substantial work.
 
-**Don't log** questions the user asks to understand the code, configuration, tools, or how teams work. Answer them in the chat. If the answer changed something, log the change. If it's a good post idea, add one line to the ideas.
+**Don't log** questions the user asks to understand the code, configuration, tools, or how teams work. Answer them in the chat. If the answer changed something, log the change.
 
 **How to update it:**
 
@@ -95,4 +95,3 @@ Any of these accepts `PORT=<port>` to avoid a server already on 8800, such as `n
 - Keep "Who did what" honest. Separate what the user did from what Claude Code did. Never credit the user with work Claude Code did, or with checks the user hasn't said they did; ask instead.
 - Every number names its source file or command.
 - Don't change the results or "Who did what" in old entries. Correct them with a dated note. Explanations can be removed; git history keeps them.
-- Add a post or portfolio idea when a step produces a good story.
