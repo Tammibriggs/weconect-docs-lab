@@ -1490,3 +1490,28 @@ Also corrected the status of step 5, which still said the guides weren't merged 
 **Who did what**
 - **Me:** decided to move the step earlier, asked whether the API should be deployed first, and agreed to the order.
 - **Claude Code:** suggested the order, noticed step 5's status, and updated this file.
+
+### 2026-11-29, later: The docs' addresses and icon
+
+Checked the live site against Google's and Bing's guidance for site owners. Docusaurus builds `quickstart/index.html` by default, and Netlify redirects `/quickstart` to `/quickstart/` for a page built that way, but the canonical tags, the sitemap and the links all say `/quickstart`. The site also had no icon, so Netlify served one of its own at `/favicon.ico`.
+
+**What changed**
+- `trailingSlash: false` in `docs/docusaurus.config.js`, so pages are built as `quickstart.html`. Netlify serves that at `/quickstart`, and redirects `/quickstart/` to it ([Netlify's support guide](https://answers.netlify.com/t/support-guide-how-can-i-alter-trailing-slash-behaviour-in-my-urls-will-enabling-pretty-urls-help/31191)).
+- The sitemap leaves out the root, which redirects to the overview.
+- The icon is the app's, from `web/public/`.
+
+**Result**
+
+| Check | Before: the live site, with `curl` | After: `cd docs && npm run build`, on a local server with Netlify's rules |
+|---|---|---|
+| Addresses in the sitemap that redirect | 18 of 18 | 0 of 17 |
+| Canonical addresses that redirect | 17 of 17 | 0 of 17 |
+| Pages with an icon | 0 of 17 | 17 of 17 |
+
+Not checked on Netlify yet: check the deploy preview before merging. Don't expect more search traffic from this. Google says that [one version redirecting to the other is fine](https://developers.google.com/search/blog/2010/04/to-slash-or-not-to-slash), and asks for the preferred one in links and sitemaps.
+
+**Found, not fixed:** on all 10 endpoint pages, the parameters, fields and examples aren't in the HTML until JavaScript runs ("Create a post" has 114 words in `<main>` with `curl`, and 791 in headless Chrome), which matters for step 7. 6 pages' descriptions stop mid-sentence, and 3 are one word. The root redirects with a `302`.
+
+**Who did what**
+- **Me:** asked what the redirects do to search engines and AI tools, and told Claude Code to fix the addresses and the icon.
+- **Claude Code:** found the problems, chose the fix, made it, and ran the checks.

@@ -13,6 +13,13 @@ export default {
   // Netlify sets URL to the site's address during a build
   url: process.env.URL || 'http://localhost:3000',
   baseUrl: '/',
+  // Build quickstart.html, which Netlify serves at /quickstart. The default builds
+  // quickstart/index.html, and Netlify redirects /quickstart to /quickstart/, so
+  // every canonical address and every address in the sitemap would redirect.
+  trailingSlash: false,
+  // The app's own icon (web/public/). static/favicon.ico is for anything that asks
+  // for /favicon.ico, where Netlify would otherwise serve an icon of its own.
+  favicon: 'favicon.png',
   onBrokenLinks: 'throw',
   // The sidebar links to headings on the overview, so a renamed heading fails the build
   onBrokenAnchors: 'throw',
@@ -33,6 +40,8 @@ export default {
           docItemComponent: '@theme/ApiItem',
         },
         blog: false,
+        // The root redirects to the overview, so leave it out of the sitemap
+        sitemap: { ignorePatterns: ['/'] },
         theme: { customCss: './src/css/custom.css' },
       }),
     ],
