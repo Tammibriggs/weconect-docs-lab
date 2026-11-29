@@ -6,7 +6,7 @@ Entries are in date order, newest last. Every number names the file or command i
 
 ## Phases
 
-Since 2026-10-30, each step after the launch adds one thing to the published docs and gets one post. The table replaced the six phases planned on 2026-10-22; the entry of 2026-10-30 explains why.
+Since 2026-10-30, each step after the launch adds one thing to the published docs and gets one post. The table replaced the six phases planned on 2026-10-22; the entry of 2026-10-30 explains why. Steps 7 to 10 changed order on 2026-11-29; earlier entries use the old numbers.
 
 | Step | What it covers | Status |
 |---|---|---|
@@ -16,12 +16,12 @@ Since 2026-10-30, each step after the launch adds one thing to the published doc
 | 2. Spec linting in CI | `lint:spec`, and a check that the public spec was rebuilt, on every pull request; deploy previews | Merged 2026-10-31 (pull request #1). The failing test (pull request #2) behaved as planned, and a ruleset now requires the check on `main`. The post was drafted on 2026-11-01 |
 | 3. Contract testing in CI | `test:capture`, `test:validate` and `test:coverage` on every pull request; a strict check for undocumented fields | Merged 2026-11-04 (pull request #3); the ruleset requires the check on `main`. The post was drafted on 2026-11-05 |
 | 4. Quickstart | Its own page, curl only, tested with Doc Detective; against the local API; replaces the overview's "Try it locally" section | Merged 2026-11-21 (pull request #7). All checks passed on GitHub, including Quickstart test in 25 s, which the ruleset now requires. The post was drafted on 2026-11-21 |
-| 5. How-to guides | "Find people and follow them" and "Show a feed with author names", in JavaScript, tested with Doc Detective, under a Guides heading in the sidebar | Built 2026-11-22 on the `guides` branch: both guides, their tests in the renamed **Docs test** job, and the Guides heading. Split into steps 2026-11-23. Not merged yet; the post isn't written |
+| 5. How-to guides | "Find people and follow them" and "Show a feed with author names", in JavaScript, tested with Doc Detective, under a Guides heading in the sidebar | Built 2026-11-22 on the `guides` branch: both guides, their tests in the renamed **Docs test** job, and the Guides heading. Split into steps 2026-11-23. Merged 2026-11-27 (pull request #8); the post isn't written |
 | 6. Style guide and Vale | Prose linting on every pull request | Not started |
-| 7. Sandbox | Deploy the API (Render, MongoDB Atlas) with sample data; turn "Send API Request" back on; move the quickstart to the sandbox. First: password hashing, the `likes` fix (1.0.1), `NODE_ENV=production`, security updates to dependencies | Not started |
-| 8. Tutorial | For example, a command-line feed reader | Not started |
-| 9. Version 1.1.0 | Opt-in pagination and an `after` filter on the timeline and a user's posts; deprecating like; "Added in 1.1" and "Deprecated in 1.1" notes | Not started |
-| 10. AI readers | `llms.txt`, Markdown versions of pages, a docs MCP server | Not started |
+| 7. AI readers | `llms.txt`, Markdown versions of pages, a docs MCP server | Not started |
+| 8. Sandbox | Deploy the API (Render, MongoDB Atlas) with sample data; turn "Send API Request" back on; move the quickstart to the sandbox. First: password hashing, the `likes` fix (1.0.1), `NODE_ENV=production`, security updates to dependencies | Not started |
+| 9. Tutorial | For example, a command-line feed reader | Not started |
+| 10. Version 1.1.0 | Opt-in pagination and an `after` filter on the timeline and a user's posts; deprecating like; "Added in 1.1" and "Deprecated in 1.1" notes | Not started |
 | 11. Version 2.0.0 | Findings 8, 27 and 28, the timeline in date order, a default page size, removing like from the public API and making Get a single post public, upgrading Express and Mongoose; versioned docs, a migration guide, deprecating v1, `oasdiff` | Not started |
 | 12. AI automation | AutoDoc flags docs affected by each pull request | Not started |
 | 13. Developer experience | Code samples in more languages, SDKs, search, analytics, feedback; AsyncAPI for messaging | Not started |
@@ -1471,3 +1471,22 @@ Removed this file's "Post and portfolio ideas" section, 23 ideas that Claude Cod
 **Who did what**
 - **Me:** pointed out that the ideas weren't mine or approved, and agreed to remove them.
 - **Claude Code:** had written the list and recommended posts from it as if it were mine; noticed that it was public, proposed removing it, and made the change.
+
+### 2026-11-29, later: AI readers moved to step 7
+
+| Step | Before | Now |
+|---|---|---|
+| AI readers | 10 | 7 |
+| Sandbox | 7 | 8 |
+| Tutorial | 8 | 9 |
+| Version 1.1.0 | 9 | 10 |
+
+The other steps keep their numbers. In entries before this one, "step 9's 1.1.0" is now step 10, and "step 8's tutorial" is now step 9.
+
+I decided to move it earlier. Claude Code suggested the place: after Vale, so the Markdown pages are made from pages that follow the style guide, and before the sandbox, because nothing in the step calls the API.
+
+Also corrected the status of step 5, which still said the guides weren't merged (pull request #8, merged 2026-11-27).
+
+**Who did what**
+- **Me:** decided to move the step earlier, asked whether the API should be deployed first, and agreed to the order.
+- **Claude Code:** suggested the order, noticed step 5's status, and updated this file.
