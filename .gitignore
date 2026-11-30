@@ -10,3 +10,5 @@ tests/runs/
 
 # Schemathesis's cache, from running it by hand (README)
 .schemathesis/
+reports/
+research_notes/
