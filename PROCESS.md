@@ -17,7 +17,7 @@ Since 2026-10-30, each step after the launch adds one thing to the published doc
 | 3. Contract testing in CI | `test:capture`, `test:validate` and `test:coverage` on every pull request; a strict check for undocumented fields | Merged 2026-11-04 (pull request #3); the ruleset requires the check on `main`. The post was drafted on 2026-11-05 |
 | 4. Quickstart | Its own page, curl only, tested with Doc Detective; against the local API; replaces the overview's "Try it locally" section | Merged 2026-11-21 (pull request #7). All checks passed on GitHub, including Quickstart test in 25 s, which the ruleset now requires. The post was drafted on 2026-11-21 |
 | 5. How-to guides | "Find people and follow them" and "Show a feed with author names", in JavaScript, tested with Doc Detective, under a Guides heading in the sidebar | Built 2026-11-22 on the `guides` branch: both guides, their tests in the renamed **Docs test** job, and the Guides heading. Split into steps 2026-11-23. Merged 2026-11-27 (pull request #8); the post isn't written |
-| 6. Style guide and Vale | Prose linting on every pull request | Started 2026-12-03: the plan, a Vale baseline of 180 alerts with the unchanged Google package, the 43 existing writing rules collected, a reading list for the 14 decisions, and 12 of the rules sorted between the style guide and `CLAUDE.md`. On 2026-12-04, all 14 decisions made, and `STYLE_GUIDE.md` drafted by Claude Code, reviewed and approved by me, with `CLAUDE.md` pointing to it, and Vale set up to check part of it: 185 alerts, 64 of them errors (`npm run lint:prose`). The docs fixed: `npm run lint:prose` passes, with 16 suggestions left. The CI job added to `.github/workflows/spec.yml` and tested locally. Next: a pull request, so that it runs on GitHub |
+| 6. Style guide and Vale | Prose linting on every pull request | Started 2026-12-03: the plan, a Vale baseline of 180 alerts with the unchanged Google package, the 43 existing writing rules collected, a reading list for the 14 decisions, and 12 of the rules sorted between the style guide and `CLAUDE.md`. On 2026-12-04, all 14 decisions made, and `STYLE_GUIDE.md` drafted by Claude Code, reviewed and approved by me, with `CLAUDE.md` pointing to it, and Vale set up to check part of it: 185 alerts, 64 of them errors (`npm run lint:prose`). The docs fixed: `npm run lint:prose` passes, with 16 suggestions left. The CI job added to `.github/workflows/spec.yml` and tested locally. Pull request #12: all four checks passed. The post was drafted on 2026-12-05. Next: merge it, and require Lint the prose in the ruleset |
 | 7. AI readers | `llms.txt`, Markdown versions of pages, a docs MCP server | Not started |
 | 8. Sandbox | Deploy the API (Render, MongoDB Atlas) with sample data; turn "Send API Request" back on; move the quickstart to the sandbox. First: password hashing, the `likes` fix (1.0.1), `NODE_ENV=production`, security updates to dependencies | Not started |
 | 9. Tutorial | For example, a command-line feed reader | Not started |
@@ -1920,3 +1920,13 @@ I noticed that "set up Vale to match it", in the commit message, implies that Va
 **Who did what**
 - **Me:** caught the claim in the commit message.
 - **Claude Code:** found the other 5 places and reworded them.
+
+### 2026-12-05, later: Pull request #12, and step 6's post
+
+I force-pushed the amended commit from VS Code's terminal and opened pull request #12. Claude Code had amended the commit without checking that I'd already pushed it, so the push had to be forced, and its own push failed, because its shell has no GitHub sign-in. All four checks passed on the pull request: Lint the spec, Lint the prose, Contract tests, and Docs test, as I reported from GitHub.
+
+Claude Code drafted step 6's post, for hirers, in the format of steps 3 to 5: `~/Documents/weconect-posts/step-6-post.txt`, 370 words (`wc -w`). Its numbers come from this log, `STYLE_GUIDE.md`, the reading list, and `npm run lint:prose`. Its style guide link works once the pull request is merged.
+
+**Who did what**
+- **Me:** asked to see the changes before the push, force-pushed, opened the pull request, reported the checks, and asked for the post.
+- **Claude Code:** amended the commit, drafted the pull request's title and description, and drafted the post.
