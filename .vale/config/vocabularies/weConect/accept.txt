@@ -1,0 +1,11 @@
+weConect
+alice
+[Uu]nfollow(?:s|ed|ing)?
+[Uu]nlik(?:ed|ing)
+[Qq]uickstart
+[Ff]rontend
+Redocly
+Schemathesis
+uv
+Safak
+Kocaoglu

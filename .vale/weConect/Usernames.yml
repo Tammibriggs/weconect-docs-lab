@@ -1,0 +1,15 @@
+# Code font in STYLE_GUIDE.md: usernames, such as `alice`, go in code font.
+# Vale skips code, so this finds only the ones outside it. The spelling
+# check catches alice, but not bob or carol, which are dictionary words.
+extends: existence
+message: "Put the username '%s' in code font."
+link: https://github.com/Tammibriggs/weconect-docs-lab/blob/main/STYLE_GUIDE.md#code-font
+level: error
+# alice is in the vocabulary, so that the spelling check doesn't flag it
+# as well, and vocabulary words are exceptions to every rule unless the
+# rule turns that off.
+vocab: false
+tokens:
+  - alice
+  - bob
+  - carol

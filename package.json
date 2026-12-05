@@ -10,6 +10,7 @@
     "test:coverage": "node tests/coverage.mjs",
     "test:docs": "cd tests/docs && npm test",
     "lint:spec": "redocly lint full && npm run --silent build:spec && redocly lint openapi/weconect-public.yaml",
+    "lint:prose": "vale README.md CHANGELOG.md docs/content/quickstart.md docs/content/guides openapi/weconect-v1.yaml",
     "build:spec": "redocly bundle public -o openapi/weconect-public.yaml"
   },
   "devDependencies": {

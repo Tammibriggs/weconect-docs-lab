@@ -22,7 +22,7 @@ testId: show-a-feed-with-author-names
 - Start the API and save your API key in the `WECONECT_API_KEY` environment variable, as described in the quickstart's [Start the API](/quickstart#start-the-api) and [Save your API key](/quickstart#save-your-api-key) sections.
 - Have Node.js 20.19 or later, which the API also needs.
 
-The examples use the sample data that `npm run dev` creates. Your key acts as alice, who follows bob.
+The examples use the sample data that `npm run dev` creates. Your key acts as the `alice` user, who follows the `bob` user.
 
 <!-- step
 description: Stop the API if an earlier page's test left it running, so this page starts with fresh sample data
@@ -127,14 +127,14 @@ To try the code with the sample data, copy the blocks, in order, into a file nam
 node feed.mjs
 ```
 
-The code prints each post with its author's username, newest first. With the sample data, bob's post comes first because it's newer, although the timeline lists alice's post first:
+The code prints each post with its author's username, newest first. With the sample data, the `bob` user's post comes first because it's newer, although the timeline lists the `alice` user's post first:
 
 ```text
 bob: Hello from Bob
 alice: Hello from Alice
 ```
 
-Your output depends on your data. For example, the post you published in the quickstart, or posts by people you followed in [Find people and follow them](/guides/find-people-and-follow-them), appear too.
+Your output depends on your data. For example, the post you created in the quickstart, or posts by people you followed in [Find people and follow them](/guides/find-people-and-follow-them), appear too.
 
 <!-- step
 description: Check that the feed shows usernames, newest first
@@ -147,5 +147,5 @@ runShell:
 
 ## Next steps
 
-- See every field that a post and a user have: [Get the timeline](/reference/get-timeline) and [Get a user](/reference/get-user).
+- See every field that a post and a user have in the reference for [Get the timeline](/reference/get-timeline) and [Get a user](/reference/get-user).
 - To add specific people to your feed, see [Find people and follow them](/guides/find-people-and-follow-them).

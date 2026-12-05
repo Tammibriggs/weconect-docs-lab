@@ -1,13 +1,12 @@
 ---
 title: Quickstart
-description: Run the weConect API on your computer, then use curl to check your API key, publish a post, and read your timeline.
+description: Run the weConect API on your computer, then use curl to check your API key, create a post, and read your timeline.
 ---
 
 <!--
 The quickstart is tested: tests/docs/ runs every bash block below with Doc Detective,
 except blocks marked testIgnore, and the hidden steps in comments check what they return.
-Write variables as ${NAME}, not $NAME: Doc Detective replaces $NAME itself, so a quoting
-mistake on the page would still pass. See CLAUDE.md, "Docs tests".
+See STYLE_GUIDE.md for how to write the page, and CLAUDE.md, "Docs tests", for the test.
 -->
 
 <!-- test
@@ -16,20 +15,20 @@ testId: quickstart
 
 # Quickstart
 
-In this quickstart, you run the weConect API on your computer, then use curl to:
+In this quickstart, you run the weConect API on your computer, then use curl to do the following:
 
 1. Check that your API key works.
-2. Publish a post.
+2. Create a post.
 3. See the post on your timeline.
 
 ## Before you begin
 
-The API isn't deployed yet, so you run it on your computer, with sample data. You need:
+The API isn't deployed yet, so you run it on your computer, with sample data. You need the following:
 
 - [Git](https://git-scm.com/)
 - [Node.js](https://nodejs.org/) 20.19 or later
 - curl
-- A bash or zsh terminal, such as Terminal on macOS or Linux. The commands use their syntax for variables and line breaks. On Windows, use [WSL](https://learn.microsoft.com/windows/wsl/).
+- A bash or zsh terminal, such as Terminal on macOS or Linux. The commands use their syntax for variables and line breaks. On Windows, use the [Windows Subsystem for Linux](https://learn.microsoft.com/windows/wsl/).
 
 ## Start the API
 
@@ -62,7 +61,7 @@ alice's API key (read and write), for the public endpoints, for example in Postm
   wck_EXAMPLE_KEY
 ```
 
-The API runs at `http://localhost:8800` until you press Ctrl+C. Its database is in memory, so the data is deleted when you stop it, and you get a new key each time you start it. Leave it running, and open a second terminal for the next steps.
+The API runs at `http://localhost:8800` until you press Ctrl+C. Its database is in memory, so stopping the API deletes the data, and you get a new key each time you start it. Leave it running, and open a second terminal for the next steps.
 
 <!-- step
 description: Stop the API if an earlier page's test left it running, so this page starts with fresh sample data
@@ -83,15 +82,15 @@ runShell:
 
 ## Save your API key
 
-An API key acts as the user who created it. The key that `npm run dev` prints belongs to the sample user alice and has the `read` and `write` scopes, so in this quickstart you act as alice.
+An API key acts as the user who created it. The key that `npm run dev` prints belongs to the sample user `alice` and has the `read` and `write` scopes, so in this quickstart you act as the `alice` user.
 
 In the second terminal, save the key in an environment variable, so that the commands in the next steps can use it:
 
 ```bash testIgnore
-export WECONECT_API_KEY=wck_YOUR_API_KEY
+export WECONECT_API_KEY=wck_API_KEY
 ```
 
-Replace `wck_YOUR_API_KEY` with the key that `npm run dev` printed.
+Replace `wck_API_KEY` with the key that `npm run dev` printed.
 
 <!-- step
 description: Save the key that npm run dev printed, as a reader would
@@ -111,7 +110,7 @@ curl http://localhost:8800/api/users \
   -H "Authorization: Bearer ${WECONECT_API_KEY}"
 ```
 
-The response describes alice. Your IDs and dates differ from the ones shown here:
+The response describes the `alice` user. Your IDs and dates differ from the ones shown here:
 
 ```json
 {
@@ -134,13 +133,13 @@ The response describes alice. Your IDs and dates differ from the ones shown here
 
 If the response says `"Invalid API key"`, copy the key again from the first terminal. Remember that the key changes each time you start the API.
 
-The `_id` field is alice's user ID. Publishing a post needs it, so save it too:
+The `_id` field is the `alice` user's ID. Creating a post needs it, so save it too:
 
 ```bash testIgnore
-export WECONECT_USER_ID=YOUR_USER_ID
+export WECONECT_USER_ID=USER_ID
 ```
 
-Replace `YOUR_USER_ID` with the `_id` value from your response.
+Replace `USER_ID` with the `_id` value from your response.
 
 <!-- step
 description: Check that the key works, and save the user ID, as a reader would
@@ -151,15 +150,18 @@ variables:
   WECONECT_USER_ID: extract($$stdio.stdout, '"_id":"([0-9a-f]{24})"')
 -->
 
-## Publish a post
+## Create a post
 
-Create a post with the text "My first post from the API":
+Create a post with the text `My first post from the API`:
 
 ```bash
 curl http://localhost:8800/api/posts \
   -H "Authorization: Bearer ${WECONECT_API_KEY}" \
   -H "Content-Type: application/json" \
-  -d "{\"userId\": \"${WECONECT_USER_ID}\", \"desc\": \"My first post from the API\"}"
+  -d "{
+    \"userId\": \"${WECONECT_USER_ID}\",
+    \"desc\": \"My first post from the API\"
+  }"
 ```
 
 The response is the new post:
@@ -198,7 +200,7 @@ curl http://localhost:8800/api/posts/timeline/all \
   -H "Authorization: Bearer ${WECONECT_API_KEY}"
 ```
 
-Your new post comes first. The timeline lists your posts, newest first, and then the posts of each user you follow, so bob's post comes last:
+Your new post comes first. The timeline lists your posts, newest first, and then the posts of each user you follow, so the `bob` user's post comes last:
 
 ```json
 {
@@ -249,6 +251,6 @@ runShell:
 
 ## Next steps
 
-- Follow a guide: [Find people and follow them](/guides/find-people-and-follow-them) or [Show a feed with author names](/guides/show-a-feed-with-author-names).
+- Follow a guide, such as [Find people and follow them](/guides/find-people-and-follow-them) or [Show a feed with author names](/guides/show-a-feed-with-author-names).
 - Read about [authentication](/reference/weconect-api#authentication): how to create your own keys in the weConect app, and what each scope allows.
-- See every field and error in the reference: [Get the current user](/reference/get-current-user), [Create a post](/reference/create-post), and [Get the timeline](/reference/get-timeline).
+- See every field and error in the reference for [Get the current user](/reference/get-current-user), [Create a post](/reference/create-post), and [Get the timeline](/reference/get-timeline).

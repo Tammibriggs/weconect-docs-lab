@@ -8,6 +8,10 @@ build/
 # Test runs: raw captures from each run
 tests/runs/
 
+# Vale's downloads, from `vale sync`: the Google package and the YAML grammar
+.vale/Google/
+.vale/config/grammars/
+
 # Schemathesis's cache, from running it by hand (README)
 .schemathesis/
 reports/

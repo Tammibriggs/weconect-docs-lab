@@ -1,0 +1,20 @@
+# The word list in STYLE_GUIDE.md. The product's own spelling, weConect,
+# is in the vocabulary: .vale/config/vocabularies/weConect.
+extends: substitution
+message: "Use '%s' instead of '%s'."
+link: https://github.com/Tammibriggs/weconect-docs-lab/blob/main/STYLE_GUIDE.md#word-list
+level: error
+ignorecase: true
+swap:
+  login tokens: access tokens
+  login token: access token
+  log in: sign in
+  logs in: signs in
+  logged in: signed in
+  logging in: signing in
+  login: sign-in
+  publish(?:es|ed|ing)? (?:a|the|your) post: create a post
+  publish(?:es|ed|ing)? posts: create posts
+  operations: endpoints
+  operation: endpoint
+  obsolete: deprecated

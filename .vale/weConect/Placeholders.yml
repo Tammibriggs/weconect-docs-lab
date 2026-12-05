@@ -1,0 +1,11 @@
+# Placeholders in STYLE_GUIDE.md: uppercase with underscores, without YOUR
+# or MY. Placeholders are mostly in code, which Vale skips, so this rule
+# reads the raw text.
+extends: existence
+message: "Write the placeholder '%s' without YOUR or MY, such as USER_ID or wck_API_KEY."
+link: https://github.com/Tammibriggs/weconect-docs-lab/blob/main/STYLE_GUIDE.md#placeholders
+level: error
+scope: raw
+nonword: true
+tokens:
+  - '\b(?:wck_)?(?:YOUR|MY)_[A-Z0-9_]+\b'
