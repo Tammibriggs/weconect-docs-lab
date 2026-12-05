@@ -1582,6 +1582,8 @@ All 6 guides that set a placeholder format differ from Google's. New facts for t
 - **Me:** had already read the style guides, and asked for the reading list.
 - **Claude Code:** researched Google's guide, 10 others and 3 agent files with five subagents, rechecked their quotes, checked weConect's wording and the app's, and wrote the list.
 
+**Note (2026-12-05):** the guides I'd read myself were about four, including Elastic's, Coder's and Mintlify's. Reading them is when I noticed that some guides repeat their base guide's rules, the question that the reading list's "Why the guides repeat Google" answers.
+
 ### 2026-12-03, later: Which rules go in the style guide
 
 I noticed that some of the 43 existing rules aren't about how a page reads. Claude Code suggested a test: a rule goes in the style guide if you need it while writing or reviewing a page and it changes what the reader sees. It stays in `CLAUDE.md` if it's a step that keeps files in sync, a detail of how the site or spec is built, or a fact about the API that will change.
@@ -1930,3 +1932,32 @@ Claude Code drafted step 6's post, for hirers, in the format of steps 3 to 5: `~
 **Who did what**
 - **Me:** asked to see the changes before the push, force-pushed, opened the pull request, reported the checks, and asked for the post.
 - **Claude Code:** amended the commit, drafted the pull request's title and description, and drafted the post.
+
+### 2026-12-05, later: Step 6's post, rewritten to my outline
+
+I asked for a post that reads like someone learning, and gave Claude Code an outline: what a style guide is for, the guides I read, the rules they repeat, when a rule earns its place in a style guide, Vale and its before and after, and what I gained. Claude Code rewrote the post in that order (`~/Documents/weconect-posts/step-6-post-v2.txt`, 2,444 characters by a Python count) and made its image from the top of `STYLE_GUIDE.md` (`~/Documents/weconect-posts/style-guide-portrait.png`, 2080 × 2400 px, the size of step 5's).
+
+**Decision (mine):** the post names the guides I read myself, not the AI comparison, because my own reading is where I noticed that some guides repeat rules.
+
+**Decision (mine):** Mintlify, not Kubernetes, is the example of a guide that repeats its base guide's rules, because Kubernetes doesn't name a base guide.
+
+Claude Code filled in the two reasons that guides repeat rules, from the reading list, and one weConect example for each point. At my request, the third example became the API key's placeholder, `wck_API_KEY`, instead of JWT. Claude Code also re-ran today's Vale setup on the docs from before step 6 (`f2be671`): 64 errors, 10 warnings and 111 suggestions, as this log records, once "Onyenma" is back in the vocabulary (65 errors without it).
+
+**Who did what**
+- **Me:** wrote the outline, read about four of the guides myself, chose Mintlify as the example, and asked for another example and the image.
+- **Claude Code:** rewrote the post, checked its numbers and quotes, including Mintlify's guide, ran Vale and two writing scanners on it, and made the image.
+
+### 2026-12-05, later: Two claims about Google's rules corrected
+
+I asked whether Vale really "applies Google's rules", and whether the style guide's "the rules from Google's guide that come up most often here" is true. Neither held:
+
+| Claim | What the repo shows |
+|---|---|
+| Vale applies Google's rules | Vale's Google package has 36 rules (`.vale/Google/`), for what a text pattern can catch, such as passive voice and punctuation. A test page through the project's Vale setup shows that 6 of the word list's 7 entries fail the check when broken: 5 through the word-list rule, and the product's spelling through the vocabulary. JWT gets only a suggestion |
+| The guide repeats the Google rules that come up most often | No count backs "most often". Vale's run on the docs from before step 6 (`f2be671`) shows Google's rules on parentheses (33 alerts), semicolons (15) and colons (5), which the guide doesn't repeat, and no alerts for sentence-case headings, which it does |
+
+The README, `STYLE_GUIDE.md`'s Automated checks table, `.vale.ini` and `CLAUDE.md` now say "some of Google's rules", which also corrects the wording in "Match" corrected. The guide's introduction now says it "contains weConect's own rules and repeats some of Google's rules". The post and its image changed to match. The Automated checks table now says "the word list except JWT": Vale reads files, not the pages the site builds from them, so it can't tell which mention is the first on each page. `npm run lint:prose`: 0 errors, 0 warnings, 16 suggestions, as before.
+
+**Who did what**
+- **Me:** asked both questions, and chose the new wording, which gives no reason for the repeated rules.
+- **Claude Code:** had written both claims, checked them against the repo and Vale's output, made the changes, and remade the image.
