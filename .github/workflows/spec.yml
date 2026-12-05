@@ -1,6 +1,6 @@
-# Checks the spec on every pull request and every push to main, with the same
-# commands you run locally. No path filter: a required check that a path filter
-# skips stays "pending" forever, and the jobs are short.
+# Checks the spec and the docs on every pull request and every push to main,
+# with the same commands you run locally. No path filter: a required check that
+# a path filter skips stays "pending" forever, and the jobs are short.
 name: Spec
 
 on:
@@ -40,6 +40,39 @@ jobs:
             echo "::error file=openapi/weconect-public.yaml::Out of date. Run npm run build:spec and commit the result."
             exit 1
           }
+
+  prose:
+    name: Lint the prose
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      # The Vale version that the README's "Prose linting" section asks for, and
+      # the SHA-256 of its Linux download, from the release's checksums file
+      VALE_VERSION: 3.29.0
+      VALE_SHA256: 00356ae1bacd1160aa415664f3ed0d34ce9ef5319c61d31123a97366ea1a2f64
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Checks the download against VALE_SHA256 before using it: like a version
+      # tag, a release's files can be replaced. To update Vale, change both
+      # values above.
+      - name: Install Vale
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL -o vale.tar.gz "https://github.com/vale-cli/vale/releases/download/v${VALE_VERSION}/vale_${VALE_VERSION}_Linux_64-bit.tar.gz"
+          echo "${VALE_SHA256}  vale.tar.gz" | sha256sum --check
+          mkdir vale
+          tar -xzf vale.tar.gz -C vale vale
+          echo "$PWD/vale" >> "$GITHUB_PATH"
+
+      # Downloads what .vale.ini lists but git doesn't keep: Vale's Google
+      # package, and the YAML grammar that Vale reads the spec with
+      - name: Download Vale's packages
+        run: vale sync
+
+      # Fails on any error. Warnings and suggestions show in the log but pass.
+      - name: Check the docs' text with Vale
+        run: npm run lint:prose
 
   contract:
     name: Contract tests

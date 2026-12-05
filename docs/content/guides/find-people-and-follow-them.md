@@ -22,7 +22,7 @@ To follow someone, the API needs their user ID, but you usually know people by t
 - Start the API and save your API key in the `WECONECT_API_KEY` environment variable, as described in the quickstart's [Start the API](/quickstart#start-the-api) and [Save your API key](/quickstart#save-your-api-key) sections.
 - Have Node.js 20.19 or later, which the API also needs.
 
-The examples use the sample data that `npm run dev` creates. Your key acts as alice, who follows bob but not carol.
+The examples use the sample data that `npm run dev` creates. Your key acts as the `alice` user, who follows the `bob` user but not the `carol` user.
 
 <!-- step
 description: Stop the API if an earlier page's test left it running, so this page starts with fresh sample data
@@ -177,7 +177,7 @@ runShell:
   stdio: '/^alice: skipped, that.s you\nbob: already followed\ncarol: followed$/'
 -->
 
-Run the file again. Everyone on the list is now followed, so nothing changes. You can safely run the code whenever the list changes:
+Run the file again. You now follow everyone else on the list, so nothing changes. You can safely run the code whenever the list changes:
 
 ```bash
 node follow-users.mjs

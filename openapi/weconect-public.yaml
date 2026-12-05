@@ -5,12 +5,12 @@ info:
   summary: Profiles, follows, posts, and timelines for the weConect social app.
   description: |
     The weConect API lets your code use weConect as you: read profiles and
-    timelines, find people, follow them, publish posts, and like posts.
+    timelines, find people, follow them, create posts, and like posts.
 
     This document describes the API as it behaves today, including known
     issues.
     [`TESTING.md`](https://github.com/Tammibriggs/weconect-docs-lab/blob/main/TESTING.md)
-    lists the test cases and every known issue, and
+    lists every known issue, and
     [`CHANGELOG.md`](https://github.com/Tammibriggs/weconect-docs-lab/blob/main/CHANGELOG.md)
     lists the changes in each version.
 
@@ -19,20 +19,20 @@ info:
     The API isn't deployed yet, so you run it on your computer, with sample
     data. The [quickstart](/quickstart)
     shows you how, then walks you through your first calls: checking your API
-    key, publishing a post, and reading your timeline.
+    key, creating a post, and reading your timeline.
 
     ## Authentication
 
     Authenticate with an API key, sent in the `Authorization` header:
 
     ```http
-    Authorization: Bearer wck_YOUR_API_KEY
+    Authorization: Bearer wck_API_KEY
     ```
 
-    To create a key, open your profile in the weConect app and select
-    **API keys**. The app shows the key only once, so copy it then. A key acts
-    as you, so keep it secret. If a key leaks, delete it on the same page; it
-    stops working at once.
+    Replace `wck_API_KEY` with your key. To create a key, open your profile in
+    the weConect app and select **API keys**. The app shows the key only once,
+    so copy it then. A key acts as you, so keep it secret. If a key leaks,
+    delete it on the same page. It stops working at once.
 
     Use an API key in your code. The access tokens the weConect app uses when
     you sign in aren't supported for other code: they expire, and they can
@@ -51,14 +51,14 @@ info:
     | `read` | Get the current user, get a user, search users, list a user's posts, and get the timeline |
     | `write` | Follow and unfollow users, create and delete your posts, and like or unlike posts |
 
-    Each endpoint lists the scope it needs. A key without it gets `403`;
+    Each endpoint lists the scope it needs. A key without it gets `403`.
     [Authentication errors](#authentication-errors) lists every error a key
     can cause.
 
     ## Errors
 
     Most errors return JSON with `"status": "error"` and a `message`. The API
-    also has three other error shapes, documented on each operation:
+    also has three other error shapes, documented on each endpoint:
 
     - Some `500` responses return the raw database error in an `error` field.
     - **Unfollow a user** returns its messages as plain JSON strings.
@@ -66,24 +66,24 @@ info:
       page, on every endpoint that takes a body. A path or method that doesn't
       exist returns the same kind of page, with `404`.
 
-    A request body that isn't JSON, such as a form-encoded one, is ignored, so
-    the API returns the error for a missing field. Send bodies as JSON, with
-    `Content-Type: application/json`.
+    The API ignores a request body that isn't JSON, such as a form-encoded
+    one, so it returns the error for a missing field. Send bodies as JSON,
+    with `Content-Type: application/json`.
 
     ### Authentication errors
 
     | Problem | Status |
     |---|---|
     | No `Authorization` header | `401` with `"You are not authenticated!"` |
-    | The key is wrong or was deleted, doesn't start with `wck_`, or the header holds only the key, without `Bearer` | `401` with `"Invalid API key"` |
+    | The key is wrong or deleted, doesn't start with `wck_`, or the header holds only the key, without `Bearer` | `401` with `"Invalid API key"` |
     | The key doesn't have the scope the endpoint needs | `403` with `"This API key doesn't have the 'read' scope"`, or `'write'` |
 
     ## IDs
 
     IDs are MongoDB ObjectIds, written as 24 hexadecimal characters. Each
-    operation documents what an invalid ID returns. The API also accepts any
-    12-character string as an ObjectId, so a mistyped 12-character ID is
-    treated as an ID that doesn't exist, not as an invalid one.
+    endpoint documents what an invalid ID returns. The API also accepts any
+    12-character string as an ObjectId, so it treats a mistyped 12-character
+    ID as an ID that doesn't exist, not as an invalid one.
 servers:
   - url: http://localhost:8800
     description: Local development server. The API isn't deployed yet.
@@ -93,7 +93,7 @@ tags:
   - name: Follows
     description: Follow and unfollow users.
   - name: Posts
-    description: Publish, delete, and like posts, and read a user's posts and your timeline.
+    description: Create, delete, and like posts, and read a user's posts and your timeline.
 paths:
   /api/users:
     get:
@@ -228,7 +228,7 @@ paths:
           in: query
           required: false
           description: |
-            Text to look for anywhere in the username. Matching ignores case,
+            The text to look for anywhere in the username. Matching ignores case,
             and special characters such as `.` and `(` match only themselves.
           schema:
             type: string
@@ -332,21 +332,37 @@ paths:
                     status: error
                     message: you already follow this user
                 missingScope:
-                  summary: The key doesn't have the write scope
+                  summary: The key doesn't have the `write` scope
                   value:
                     status: error
                     message: This API key doesn't have the 'write' scope
         '500':
           description: |
-            No user has this ID (the error is `{}`), or `userId` isn't a valid
-            ObjectId (the error is the raw database error).
+            If no user has this ID, the error is `{}`. If `userId` isn't a
+            valid ObjectId, the error is the raw database error.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorWithDetail'
-              example:
-                status: error
-                error: {}
+              examples:
+                notFound:
+                  summary: No user has this ID
+                  value:
+                    status: error
+                    error: {}
+                invalidId:
+                  summary: '`userId` isn''t a valid ObjectId'
+                  value:
+                    status: error
+                    error:
+                      stringValue: '"abc"'
+                      valueType: string
+                      kind: ObjectId
+                      value: abc
+                      path: _id
+                      reason: {}
+                      name: CastError
+                      message: Cast to ObjectId failed for value "abc" (type string) at path "_id" for model "User"
   /api/users/unfollow:
     put:
       tags:
@@ -399,8 +415,9 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           description: |
-            The current user doesn't follow this user (a plain JSON string), or
-            the API key doesn't have the `write` scope (an error object).
+            If the current user doesn't follow this user, the body is a plain
+            JSON string. If the API key doesn't have the `write` scope, the body
+            is an error object.
           content:
             application/json:
               schema:
@@ -412,21 +429,37 @@ paths:
                   summary: Not following
                   value: you don't follow this user
                 missingScope:
-                  summary: The key doesn't have the write scope
+                  summary: The key doesn't have the `write` scope
                   value:
                     status: error
                     message: This API key doesn't have the 'write' scope
         '500':
           description: |
-            No user has this ID (the error is `{}`), or `userId` isn't a valid
-            ObjectId (the error is the raw database error).
+            If no user has this ID, the error is `{}`. If `userId` isn't a
+            valid ObjectId, the error is the raw database error.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorWithDetail'
-              example:
-                status: error
-                error: {}
+              examples:
+                notFound:
+                  summary: No user has this ID
+                  value:
+                    status: error
+                    error: {}
+                invalidId:
+                  summary: '`userId` isn''t a valid ObjectId'
+                  value:
+                    status: error
+                    error:
+                      stringValue: '"abc"'
+                      valueType: string
+                      kind: ObjectId
+                      value: abc
+                      path: _id
+                      reason: {}
+                      name: CastError
+                      message: Cast to ObjectId failed for value "abc" (type string) at path "_id" for model "User"
   /api/posts:
     post:
       tags:
@@ -437,7 +470,7 @@ paths:
         - ApiKeyAuth:
             - write
       description: |
-        Publishes a post as the current user. `userId` must be the current
+        Creates a post as the current user. `userId` must be the current
         user's ID.
 
         **Scope:** `write`
@@ -496,22 +529,22 @@ paths:
                 $ref: '#/components/schemas/ForbiddenError'
               examples:
                 missingUserId:
-                  summary: userId is missing
+                  summary: '`userId` is missing'
                   value:
                     status: error
                     message: user id is required
                 otherUser:
-                  summary: userId isn't the current user's ID
+                  summary: '`userId` isn''t the current user''s ID'
                   value:
                     status: error
                     message: you can only post to your account
                 incompleteImage:
-                  summary: img is missing url or filename
+                  summary: '`img` is missing `url` or `filename`'
                   value:
                     status: error
                     message: 'img propery most be an object type: {url: <string>, filename: <string>}'
                 missingScope:
-                  summary: The key doesn't have the write scope
+                  summary: The key doesn't have the `write` scope
                   value:
                     status: error
                     message: This API key doesn't have the 'write' scope
@@ -535,7 +568,7 @@ paths:
         - name: id
           in: path
           required: true
-          description: The user's ID. Any string is accepted; an unknown ID returns an empty list.
+          description: The user's ID. The endpoint accepts any string, and returns an empty list for an unknown ID.
           schema:
             type: string
           example: 6aebf455812a1235fe991e52
@@ -610,15 +643,14 @@ paths:
                     status: error
                     message: you can delete only your post
                 missingScope:
-                  summary: The key doesn't have the write scope
+                  summary: The key doesn't have the `write` scope
                   value:
                     status: error
                     message: This API key doesn't have the 'write' scope
         '500':
           description: |
-            No post has this ID (the body is `{}`), or `id` isn't a valid
-            ObjectId (the body is the raw database error, with no `status`
-            field).
+            If no post has this ID, the body is `{}`. If `id` isn't a valid
+            ObjectId, the body is the raw database error, with no `status` field.
           content:
             application/json:
               schema:
@@ -628,7 +660,7 @@ paths:
                   summary: No post has this ID
                   value: {}
                 invalidId:
-                  summary: id isn't a valid ObjectId
+                  summary: '`id` isn''t a valid ObjectId'
                   value:
                     stringValue: '"abc"'
                     valueType: string
@@ -699,7 +731,7 @@ paths:
         there.
 
         **Known issue:** removing a like returns `200`, then the server crashes
-        and stops answering until it restarts. The like is removed.
+        and stops answering until it restarts. The API still removes the like.
 
         **Scope:** `write`
       parameters:
@@ -728,15 +760,31 @@ paths:
           $ref: '#/components/responses/WriteScopeForbidden'
         '500':
           description: |
-            No post has this ID (the error is `{}`), or `postId` isn't a valid
-            ObjectId (the error is the raw database error).
+            If no post has this ID, the error is `{}`. If `postId` isn't a
+            valid ObjectId, the error is the raw database error.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorWithDetail'
-              example:
-                status: error
-                error: {}
+              examples:
+                notFound:
+                  summary: No post has this ID
+                  value:
+                    status: error
+                    error: {}
+                invalidId:
+                  summary: '`postId` isn''t a valid ObjectId'
+                  value:
+                    status: error
+                    error:
+                      stringValue: '"abc"'
+                      valueType: string
+                      kind: ObjectId
+                      value: abc
+                      path: _id
+                      reason: {}
+                      name: CastError
+                      message: Cast to ObjectId failed for value "abc" (type string) at path "_id" for model "Post"
 components:
   securitySchemes:
     ApiKeyAuth:
@@ -790,7 +838,7 @@ components:
     Unauthorized:
       description: |
         The `Authorization` header is missing, or doesn't hold a current API
-        key: the key is wrong or was deleted, doesn't start with `wck_`, or the
+        key: the key is wrong or deleted, doesn't start with `wck_`, or the
         header holds only the key, without `Bearer`.
       content:
         application/json:
@@ -798,7 +846,7 @@ components:
             $ref: '#/components/schemas/Error'
           examples:
             missingHeader:
-              summary: No Authorization header
+              summary: No `Authorization` header
               value:
                 status: error
                 message: You are not authenticated!
@@ -815,7 +863,7 @@ components:
             $ref: '#/components/schemas/ForbiddenError'
           examples:
             missingScope:
-              summary: The key doesn't have the read scope
+              summary: The key doesn't have the `read` scope
               value:
                 status: error
                 message: This API key doesn't have the 'read' scope
@@ -827,7 +875,7 @@ components:
             $ref: '#/components/schemas/ForbiddenError'
           examples:
             missingScope:
-              summary: The key doesn't have the write scope
+              summary: The key doesn't have the `write` scope
               value:
                 status: error
                 message: This API key doesn't have the 'write' scope
@@ -869,7 +917,7 @@ components:
           const: error
         message:
           type: string
-          description: What went wrong.
+          description: A message that says what went wrong.
     ForbiddenError:
       type: object
       required:
@@ -881,7 +929,7 @@ components:
           const: error
         message:
           type: string
-          description: What went wrong.
+          description: A message that says what went wrong.
     ErrorWithDetail:
       type: object
       required:
@@ -895,13 +943,13 @@ components:
           type: object
           description: |
             The raw error from the database or from Node.js. Its fields depend
-            on the error; an error with no enumerable fields appears as `{}`.
+            on the error. An error with no enumerable fields appears as `{}`.
     HtmlErrorPage:
       type: string
-      description: Express's default HTML error page, with a stack trace unless `NODE_ENV` is `production`.
+      description: The default HTML error page that Express returns, with a stack trace unless `NODE_ENV` is `production`.
     Image:
       type: object
-      description: An image stored elsewhere. Empty (`{}`) when no image is set.
+      description: An image stored elsewhere. It's `{}` if there's no image.
       properties:
         url:
           type: string
@@ -922,8 +970,9 @@ components:
           $ref: '#/components/schemas/ObjectId'
           deprecated: true
           description: |
-            Ignored since version 0.2, which always uses the current user.
-            Version 0.1 used this field as the user who liked the post.
+            Deprecated in version 0.2.0. The API ignores this field and always
+            uses the current user, so leave it out. Version 0.1.0 used it as the
+            user who liked the post.
     User:
       type: object
       required:
@@ -949,12 +998,12 @@ components:
             in the weConect app.
         followers:
           type: array
-          description: IDs of the users who follow this user, in the order they followed.
+          description: The IDs of the users who follow this user, in the order they followed.
           items:
             type: string
         followings:
           type: array
-          description: IDs of the users this user follows, in the order they were followed.
+          description: The IDs of the users this user follows, in the order this user followed them.
           items:
             type: string
         isAdmin:
@@ -964,7 +1013,7 @@ components:
           format: date-time
         __v:
           type: integer
-          description: MongoDB's internal document version.
+          description: The internal document version that MongoDB keeps.
     UserWithUpdatedAt:
       description: A user's profile, plus the time it last changed.
       allOf:
@@ -996,7 +1045,7 @@ components:
           $ref: '#/components/schemas/ObjectId'
         desc:
           type: string
-          description: The post's text. Its length isn't limited, and an empty string is accepted.
+          description: The post's text. It has no length limit, and can be an empty string.
         img:
           type: object
           description: An image for the post. If you send `img`, include both fields.
@@ -1029,12 +1078,12 @@ components:
           $ref: '#/components/schemas/Image'
         likes:
           type: array
-          description: IDs of the users who like the post.
+          description: The IDs of the users who like the post.
           items:
             type: string
         comments:
           type: array
-          description: No endpoint adds comments.
+          description: The post's comments. No endpoint adds them.
           items: {}
         createdAt:
           type: string

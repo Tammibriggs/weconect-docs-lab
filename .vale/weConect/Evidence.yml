@@ -1,0 +1,11 @@
+# "Describe the change, not its evidence" in STYLE_GUIDE.md. Readers don't
+# know what a finding is, and the docs describe the API, not its tests.
+extends: existence
+message: "Describe the change, not its evidence: remove '%s'."
+link: https://github.com/Tammibriggs/weconect-docs-lab/blob/main/STYLE_GUIDE.md#changelog-and-readme
+level: error
+ignorecase: true
+nonword: true
+tokens:
+  - '\(findings? \d+(?:(?:,| and) \d+)*\)'
+  - '\b(?:\d+|an?)(?: new)? test cases? shows? it\b'

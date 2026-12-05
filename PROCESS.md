@@ -17,7 +17,7 @@ Since 2026-10-30, each step after the launch adds one thing to the published doc
 | 3. Contract testing in CI | `test:capture`, `test:validate` and `test:coverage` on every pull request; a strict check for undocumented fields | Merged 2026-11-04 (pull request #3); the ruleset requires the check on `main`. The post was drafted on 2026-11-05 |
 | 4. Quickstart | Its own page, curl only, tested with Doc Detective; against the local API; replaces the overview's "Try it locally" section | Merged 2026-11-21 (pull request #7). All checks passed on GitHub, including Quickstart test in 25 s, which the ruleset now requires. The post was drafted on 2026-11-21 |
 | 5. How-to guides | "Find people and follow them" and "Show a feed with author names", in JavaScript, tested with Doc Detective, under a Guides heading in the sidebar | Built 2026-11-22 on the `guides` branch: both guides, their tests in the renamed **Docs test** job, and the Guides heading. Split into steps 2026-11-23. Merged 2026-11-27 (pull request #8); the post isn't written |
-| 6. Style guide and Vale | Prose linting on every pull request | Not started |
+| 6. Style guide and Vale | Prose linting on every pull request | Started 2026-12-03: the plan, a Vale baseline of 180 alerts with the unchanged Google package, the 43 existing writing rules collected, a reading list for the 14 decisions, and 12 of the rules sorted between the style guide and `CLAUDE.md`. On 2026-12-04, all 14 decisions made, and `STYLE_GUIDE.md` drafted by Claude Code, reviewed and approved by me, with `CLAUDE.md` pointing to it, and Vale set up to check part of it: 185 alerts, 64 of them errors (`npm run lint:prose`). The docs fixed: `npm run lint:prose` passes, with 16 suggestions left. The CI job added to `.github/workflows/spec.yml` and tested locally. Next: a pull request, so that it runs on GitHub |
 | 7. AI readers | `llms.txt`, Markdown versions of pages, a docs MCP server | Not started |
 | 8. Sandbox | Deploy the API (Render, MongoDB Atlas) with sample data; turn "Send API Request" back on; move the quickstart to the sandbox. First: password hashing, the `likes` fix (1.0.1), `NODE_ENV=production`, security updates to dependencies | Not started |
 | 9. Tutorial | For example, a command-line feed reader | Not started |
@@ -44,6 +44,10 @@ Since 2026-10-30, each step after the launch adds one thing to the published doc
 | CI on GitHub: Lint the spec failed on the planted error in `8573827`, and Netlify canceled the preview for the log-only commit `86b4bb5` | Entry of 2026-11-01 |
 | Contract tests on GitHub: passed on pull request #3 and on `main`, in 78 s and 75 s on Ubuntu 24.04 | GitHub Actions runs `41783161168` and `41787813085`; entry of 2026-11-04 |
 | Schemathesis, by hand: 757 generated test cases found 1 response the spec didn't document; the other failures were known findings | Entry of 2026-11-04, "Schemathesis, run by hand" |
+| Vale baseline, before the style guide: 180 alerts on 3 pages, the full spec, the README and the changelog (57 errors, all spelling; 12 warnings; 111 suggestions). The Google package's own rules raised no errors | Entry of 2026-12-03 |
+| Vale with the style guide's setup, on the same files: 185 alerts (64 errors, all from weConect's rules or field names without code font; 10 warnings; 111 suggestions) | `npm run lint:prose`; entry of 2026-12-04, "Vale set up to match the style guide" |
+| Vale after fixing the docs, on the same files: 16 suggestions, 0 errors, 0 warnings | `npm run lint:prose`; entry of 2026-12-05, "The spec fixed, and the docs pass Vale" |
+| Characters that fit on one line of a guide's code block: 68 in a 1,280 px window, 75 at 1,366, 81 at 1,440, 96 at 1,920 (Mac and Linux fonts) | One-off measurement in headless Chrome on the built site; entry of 2026-12-04, later |
 | Backend history kept (2 commits); the frontend's 9 commits squashed into 1 | `git log`; entry of 2026-10-26 |
 | Frontend audit: 0 axe failures, 0 overflowing pages, 0 focus stops without focus (before: 3, 14, 8) | `web/redesign/{before,after}/audit-summary.json` |
 | First JavaScript download 217 kB → 136 kB gzipped | `npm run build` in an isolated copy of `web/`, before and after |
@@ -1515,3 +1519,404 @@ Not checked on Netlify yet: check the deploy preview before merging. Don't expec
 **Who did what**
 - **Me:** asked what the redirects do to search engines and AI tools, and told Claude Code to fix the addresses and the icon.
 - **Claude Code:** found the problems, chose the fix, made it, and ran the checks.
+
+### 2026-12-03: Step 6's plan and the Vale baseline
+
+I suggested studying mature open-source docs' style guides before writing weConect's, using my research list of companies. Claude Code read their style guides and Vale setups, and suggested using them as a guide rather than a model. Of 40 repos with a Vale config, none uses a View, which is how Vale checks an OpenAPI spec's descriptions. Some block merges on alerts; others only comment (`vale-configs-2026-11-29.csv`, outside this repo).
+
+**Decision (mine):** study them first, "to see how they do theirs and follow their approach or use them as a guide."
+
+**The plan**, as Claude Code suggested it: a Vale survey with the unchanged Google package, then the existing rules, the reference guides, the style guide, Vale set up to match it, fixing the docs, and the CI job. I asked whether the guide should be written and applied before running Vale. That showed the plan had no step for fixing the docs, so one was added.
+
+**The baseline:** Vale 3.29.0, its built-in style and the Google package v0.7.2, unchanged, at every level. It checked the quickstart, the 2 guides, the full spec through Vale's OpenAPI View, the README and the changelog. The config and the report, with every alert, are outside this repo.
+
+| | Errors | Warnings | Suggestions | Total |
+|---|---|---|---|---|
+| 3 pages | 14 | 4 | 2 | 20 |
+| Full spec | 22 | 1 | 42 | 65 |
+| `CHANGELOG.md` | 8 | 5 | 37 | 50 |
+| `README.md` | 13 | 2 | 30 | 45 |
+| All | 57 | 12 | 111 | 180 |
+
+All 57 errors are spelling, 43 of them on words a vocabulary fixes, such as weConect and unfollow. The Google package's own rules raised no errors. Claude Code sorted the alerts, and I haven't reviewed its sorting yet: 6 to fix, 55 to decide in the style guide, 45 for a vocabulary, and 74 judgment calls or rules that don't fit. Vale flagged none of the known inconsistencies: placeholders are in code, which Vale skips, and "endpoint" and "operation" are both correct words.
+
+Claude Code first left out `README.md` and `CHANGELOG.md`, checking only what the site publishes. When I asked why, it added them. The overview links to the changelog, so the docs' readers reach it.
+
+**Decision (mine):** the style guide covers the README too. "The README is part of the docs/project and people read it." Claude Code recommended covering the changelog as well.
+
+**Who did what**
+- **Me:** suggested studying mature style guides with my research list, asked whether the guide should come first, agreed to the plan, installed Vale, and asked why the README and changelog weren't checked and for them to be included with the others.
+- **Claude Code:** read the repos' style guides and Vale configs, suggested the plan, wrote the baseline's config, ran it, and sorted the alerts.
+
+### 2026-12-03, later: The existing writing rules
+
+Step 2 of step 6's plan: the writing rules already in `CLAUDE.md` and `PROCESS.md`, each traced to its source and to what checks it. The list is outside this repo (`existing-rules-2026-12-03.md`).
+
+| | Rules |
+|---|---|
+| Found | 43 |
+| My decisions, recorded with a reason or approval | 22, and 2 in part |
+| Checked automatically: the docs test, contract tests, Redocly, the docs build, or the site's code | 18 |
+| Checked only by review | 25 |
+
+No rule names a word except "like", and nothing checks wording. Where no rule exists, the files mostly agree, with a few splits: "access token" 17 times and "login token" 3, "log in" 13 and "sign in" 1, "endpoint" 33 and "operation" 3 (counted in the 3 pages, the full spec, the README and the changelog). The placeholders and "log in" conflict with Google's guide. Redocly's `recommended-strict` fails a missing operation summary or tag description, but not a missing operation description (tested on a copy of the spec).
+
+**Who did what**
+- **Me:** asked for step 2.
+- **Claude Code:** collected the rules, traced each one, counted the terms, tested Redocly's rules, and listed 14 decisions waiting for step 4.
+
+### 2026-12-03, later: The reading list
+
+Step 3 of step 6's plan. I had already read the style guides, so the reading list points to the sections that bear on each of the 14 decisions: what weConect does today, what Google says, and what 10 other guides decided. It's outside this repo (`reading-list-2026-12-03.md`).
+
+| 9 guides compared with Google on 13 decisions (Claude Code's reading, in the reading list) | Times |
+|---|---|
+| Repeats Google | 31 |
+| Differs from Google | 15 |
+| Decides something Google leaves open | 37 |
+| Doesn't cover it | 34 |
+
+All 6 guides that set a placeholder format differ from Google's. New facts for the decisions: Google says not to use the Alice and Bob characters, which makes the sample users a fourth conflict with Google; the app's own pages say "Sign in", where the docs say "log in"; and the public docs never mention JWT. Claude Code rechecked 92 of the researchers' quotes against the sources, and all matched.
+
+**Who did what**
+- **Me:** had already read the style guides, and asked for the reading list.
+- **Claude Code:** researched Google's guide, 10 others and 3 agent files with five subagents, rechecked their quotes, checked weConect's wording and the app's, and wrote the list.
+
+### 2026-12-03, later: Which rules go in the style guide
+
+I noticed that some of the 43 existing rules aren't about how a page reads. Claude Code suggested a test: a rule goes in the style guide if you need it while writing or reviewing a page and it changes what the reader sees. It stays in `CLAUDE.md` if it's a step that keeps files in sync, a detail of how the site or spec is built, or a fact about the API that will change.
+
+**Decision (mine):** rules 17, 18, 26, 28, 31, 35, 40, 41, 42 and 43 stay in `CLAUDE.md`, where they already are, and out of the style guide. They "don't seem like rules meant to be stated in a style guide."
+
+**Decision (mine):** rules 36 (the docs describe the API, not how the docs were made) and 37 (say exactly when a list is empty) go in the style guide, as Claude Code suggested. They're written only in this log, not in `CLAUDE.md`, so nothing reminds a writer of them, and only review can catch them. Rule 37 goes in as a general rule, with the pattern for descriptions.
+
+The other 31 rules aren't sorted yet, and 3 of them (22 to 24) are decision 14. The sort is in the rules file, outside this repo (`existing-rules-2026-12-03.md`).
+
+**Who did what**
+- **Me:** noticed that rules 17, 31, 35, 36, 37 and 40 to 43 don't read like style-guide rules, and that some should stay in `CLAUDE.md`. Agreed with Claude Code's sort.
+- **Claude Code:** suggested the test, sorted my nine rules and 18, 26 and 28 with it, made the case for keeping 36 and 37 in the style guide, and recorded the sort in the rules file.
+
+### 2026-12-04: The style guide's decisions, first part
+
+Step 4 of step 6's plan. I answered the 14 decisions, and 2 left over from sorting the rules, in `decisions-2026-12-03.md`, outside this repo. Claude Code checked each answer against the repo, the captures and Google's guide before logging it.
+
+**Decisions (mine)**, with my reasons:
+
+| Decision | My answer | Why, in my words |
+|---|---|---|
+| 1. Placeholders | Uppercase with underscores, without "YOUR" | Follow the Google style guide |
+| 2. "endpoint" or "operation" | "endpoint" | I believe developers are more familiar with this term |
+| 3. "publish" or "create" a post | "create" | Easy to understand what it means, unlike "publish", which can mean something else |
+| 6. JWT | Spell it out on first use | To follow the Google style guide |
+| 7a. Text the reader sends | Code font | To follow the Google style guide |
+| 8. Two causes, two error bodies | Two sentences, and one example per cause | Two sentences follow the Google style guide; examples make it clearer, and OpenAPI allows them |
+| 9. Finding citations | Out of the changelog and the README, with the change described instead | Readers won't know what a finding is |
+| 11. "access token" or "login token" | "access token" | It's more common |
+| 12. "log in" or "sign in" | "sign in", in the endpoint's summary too | Follow Google's style guide |
+| 13b. `CLAUDE.md` | Points to the style guide, with no copies of its rules | To avoid duplicates |
+
+Claude Code's checks: one example per cause needs no new test cases, because `tests/captures/v1/` already has both causes for the 3 responses that show one (follow, unfollow and like). "endpoint" will need a definition, because 2 paths in `openapi/weconect-v1.yaml` have 2 methods each. Still open: 4, 5, 7b, 10, 13a, 14, 15 and 16.
+
+**Who did what**
+- **Me:** answered the decisions, and asked for Claude Code's view on 7b, 10, 14, 15 and 16.
+- **Claude Code:** checked each answer, gave its views, and found that the reading list and the sheet understated what renaming the sample users involves: the contract tests use the same names, so every capture would change.
+
+### 2026-12-04, later: The style guide's decisions, second part
+
+**Decisions (mine)**, with my reasons:
+- **1:** keep the key's prefix, `wck_API_KEY`. It helps users identify and recognize the key.
+- **4a, 4b and 4d:** Google's rules: articles in summaries, descriptions that start with a verb, and field and parameter descriptions that start with "The" or "A". I'd chosen Mintlify for Google's gaps because I thought Claude Code had recommended it. It hadn't, so 4c is open again.
+- **5b:** keep alice, bob and carol, as an exception to Google. Renaming them would change the captures too, and that's a lot of changes.
+- **Rule 4:** drop the link to MDN's HTTP overview. There's no need for it with this audience.
+
+**Decisions (mine), as Claude Code suggested:** 7b, keep `"Token is invalid"`; 9, drop the changelog's "3 test cases show it" endings too, since they say how the docs were checked; 10, Keep a Changelog wherever Google has no rule; 14, rule 22 in the style guide, and 23 and 24 only in `CLAUDE.md`; 15, the sort as it is, with 9 and 12 written to outlast the local API; 16, the quickstart and guides don't use deprecated operations. The details are in `decisions-2026-12-03.md`.
+
+**Rule 21, measured.** The 72-character limit came from screenshots at one window width. Claude Code built the site and measured how many characters fit on one line of a guide's code block, in headless Chrome with Mac and Linux fonts:
+
+| Window width (px) | 1024 | 1280 | 1366 | 1440 | 1536 | 1920 |
+|---|---|---|---|---|---|---|
+| Characters that fit | 48 | 68 | 75 | 81 | 88 | 96 |
+
+So 72 prevents scrolling only in windows from about 1,310 to 1,440 px wide. A phone fits 33. Still open: 4c, my reason for 5a (code font for usernames), 13a and 21.
+
+**Who did what**
+- **Me:** made the decisions above, and asked Claude Code where the style guide should go.
+- **Claude Code:** gave its views, built the site and measured its code blocks, and checked what the write endpoints return.
+
+### 2026-12-04, later: The last decisions
+
+**Decisions (mine):**
+- **21:** Google's 80 characters, not 72. I'd keep 72 only if its reason was true, and the measurement showed it holds only for windows about 1,310 to 1,440 px wide.
+- **5a:** code font for usernames, for distinction. Google's code-in-text page gives that as a purpose of code font: it "clearly separates the entity from surrounding text."
+
+**Decisions (mine), as Claude Code suggested:**
+- **4c:** success responses stay as they are, such as "The post was created." 4 of the 6 write endpoints return only `{"status": "ok"}`, so there's no value to name.
+- **13a:** the style guide is `STYLE_GUIDE.md` in the repo's root. It covers files across the repo, and editing it doesn't start a Netlify build.
+
+All 14 decisions are made, in `decisions-2026-12-03.md`. Next: writing the style guide.
+
+**Who did what**
+- **Me:** made the last decisions, and asked whether Google has a rule for usernames.
+- **Claude Code:** found the rules on Google's code-in-text page that cover usernames.
+
+### 2026-12-04, later: The style guide's first draft
+
+The plan had me writing the style guide. Instead, Claude Code drafted `STYLE_GUIDE.md` from my decisions and the sorted rules.
+
+**Decision (mine):** Claude Code drafts the guide, and I review it. "It will be easier that way than me having to write it myself. Now that you have written it I can review it just like I just did regarding the headings."
+
+**Decision (mine), as Claude Code suggested:** use the headings common across style guides, such as voice and tone, formatting and word list, with the page types together under one heading. I'd asked why the draft didn't. Claude Code had grouped the rules by where they apply, without checking how other guides are organized. It found no standard for structuring a style guide; the closest is The Good Docs Project's template, which defers to a base guide and keeps page types in separate templates. All 7 house guides it checked from the reading list group their language and formatting rules by topic, and keep page-type rules apart. Here the page types stay in the guide, not a separate file, because of decisions 13b and 14.
+
+| Vale 3.29.0 with the baseline's config, on `STYLE_GUIDE.md` | First draft | Restructured |
+|---|---|---|
+| Alerts other than spelling | 27 | 16, all false alarms: quoted examples, proper nouns, and a two-item list |
+| Spelling alerts, all on "weConect" | 13 | 13 |
+
+Claude Code listed 5 points in the draft that I didn't decide: rule 9's new wording, 4c and 4e worded as general rules, bold for endpoint names in the spec, the changelog's heading for documentation updates, and four small additions. Next: my review.
+
+**Who did what**
+- **Me:** asked Claude Code to draft the guide, asked why its headings weren't the common ones and whether there's a guide for structuring a style guide, and approved the restructure. I haven't reviewed the rest of the draft yet.
+- **Claude Code:** drafted the guide, checked its examples against the spec, pages and sample data, fixed 11 of Vale's alerts, researched how style guides are structured with 3 subagents, and restructured the draft.
+
+### 2026-12-04, later: My review of the style guide draft
+
+I reviewed `STYLE_GUIDE.md` and raised 11 points. Claude Code checked each one against its source, then fixed the guide.
+
+| What I raised | What the check found | Change |
+|---|---|---|
+| Is "holds" anthropomorphism? | No: Google's rule is about software and hardware | "contains", which is plainer |
+| "the" before a product name | Allowed when the name modifies a noun, as in "the weConect app". But Google says not to start a sentence with a lowercase name, and 2 did | Both rephrased |
+| No active voice | It's one of Google's main rules | Added, with Google's exception for passive |
+| weConect belongs in the word list | — | Added, and "deprecated" too |
+| "In particular:" breaks Google's colon rule | It does, and so did 3 more colons | All 4 rewritten |
+| The `${NAME}` reason isn't clear | — | Rewritten, with an example |
+| The reason for leaving out security bugs | The 2026-10-28 entry gives two: it invites abuse, and it makes the bug part of the contract. The draft gave one | Both reasons |
+| Which steps "Before you begin" means | — | Names the setup sections |
+| "Steps are easier to read" isn't clear | — | Rewritten |
+| Corrections to the reference in the changelog, and `[Unreleased]` | Keep a Changelog calls documentation changes noise, and GitLab's guide gives them no entry | `[Unreleased]` explained. Corrections still open |
+| Does `lint:spec` only check summaries? | No: it lints the whole spec with Redocly's `recommended-strict` rules | A table of what each check does |
+
+Vale, with the baseline's config, now gives 14 alerts besides spelling, all false alarms, and 15 spelling alerts on words such as weConect. Still open: corrections to the reference in the changelog, and the points I haven't commented on yet.
+
+**Who did what**
+- **Me:** reviewed the draft and raised the 11 points.
+- **Claude Code:** checked them against Google's guide, Keep a Changelog, GitLab's guide, Redocly's rule set and this log, with 1 subagent, and fixed the guide. It found the 3 other colons and the 2 sentences, and fixed 2 new Vale alerts.
+
+### 2026-12-04, later: My second review of the style guide
+
+**Decision (mine), as Claude Code recommended:** the changelog keeps only corrections that change what the reference says the API does, such as a status code it didn't list, and leaves out wording fixes. "I will go with your view on the changelog corrections." The view: code written from the old reference may need to change after such a correction, but not after a wording fix. This narrows decision 10b.
+
+I approved 4 points as Claude Code drafted them: rule 9's wording, 4c and 4e as general rules, bold for endpoint names, and the definition of "endpoint". I also asked about 4 passages:
+
+| What I asked | Change |
+|---|---|
+| What "Of this guide's rules" means | "Two of Redocly's rules are also in this guide" |
+| The `${NAME}` bullet is still unclear | Rewritten around the run in `TESTING.md`: a post body in single quotes, and what readers' terminals and the test each do with it |
+| "works on its own" or "should work"? | "must work": Google's word list says to "generally avoid" *should*, because it's ambiguous, and to use *must* for a required state |
+| Does the changelog need `[Unreleased]`? | Claude Code's draft drops it, because a change goes live when it merges |
+
+Vale, with the baseline's config, still gives the same 14 false alarms besides spelling, and 17 spelling alerts. Still open: whether to drop `[Unreleased]`.
+
+**Who did what**
+- **Me:** reviewed the guide again, approved 4 points, chose Claude Code's view on corrections, and asked about 4 passages.
+- **Claude Code:** answered, checked Google's word list and Keep a Changelog with 1 subagent, checked that the live docs site already has pull request #10's change, and revised the guide. It made its 2 new passive sentences active.
+
+### 2026-12-04, later: `[Unreleased]` and the guides' rules
+
+**Decision (mine), as Claude Code suggested:** drop `[Unreleased]`. "It makes sense for note keeping prior to releases, but in my case it's not that important. And PROCESS.md already keeps notes." Claude Code's reason: a weConect change goes live when it merges, so no change waits for a release.
+
+**Decision (mine):** the guides' rules no longer mention shared constants, or say that the last step puts the functions together. "I don't want to overly constrain how the how-to guide should be written." Putting the functions together "can read like all the functions should be called in the last step, when in reality, depending on the guide, each step can use the function from a previous step or use previous functions differently." This loosens part of my 2026-11-23 decision.
+
+I asked whether to say instead that following the steps gets readers to the guide's goal. Claude Code suggested it and drafted it: copied in order into one file, the steps' blocks must make a program that does what the title says. It also found that its own "Each step's code block must work on its own" was false for both guides' last steps, which call earlier steps' functions, and narrowed it to the functions that make requests. Both changes wait for my review.
+
+**Who did what**
+- **Me:** made the two decisions, and proposed stating the result instead of the last-step rule.
+- **Claude Code:** checked the guides' steps and the 2026-11-23 decision, drafted the new rule, and fixed the sentence that the guides' last steps break.
+
+### 2026-12-04, later: The style guide approved, and `CLAUDE.md` points to it
+
+Step 4 of step 6's plan is done. I approved Claude Code's last two drafts: "The steps add up to the goal", and the rule that each function that makes a request can be copied alone.
+
+Decision 13b is in place. `CLAUDE.md` links to `STYLE_GUIDE.md`, says to read it before writing or reviewing anything readers see, and says to change writing rules there. Claude Code removed the rules that moved to the guide, following the sort in `existing-rules-2026-12-03.md`, and kept the steps of the 6 split rules, such as recording findings in `TESTING.md`. Rule 22's hidden steps stay in `CLAUDE.md`, because the guide covers only the pages.
+
+| `CLAUDE.md` (`wc -w`) | Before | After |
+|---|---|---|
+| Words | 2,481 | 2,253 |
+
+3 places in `CLAUDE.md` no longer matched the guide: 72 characters instead of 80, the "shared constants" and last-step rules, and "login tokens" instead of "access tokens". Claude Code linked the guide rather than importing it with `@STYLE_GUIDE.md`, which would load all of it into every session. Next: step 5, Vale set up to match the guide.
+
+**Who did what**
+- **Me:** approved the drafts, and asked Claude Code to update `CLAUDE.md`.
+- **Claude Code:** found each rule's line in `CLAUDE.md` from the rules file, checked that the guide covers every rule it removed, and edited `CLAUDE.md`.
+
+### 2026-12-04, later: Vale set up to match the style guide
+
+Step 5 of step 6's plan, drafted by Claude Code for my review. `npm run lint:prose` runs Vale 3.29.0 on the files the style guide covers. The repo holds only weConect's own files: the config, 5 rules, a vocabulary, and the baseline's OpenAPI view. `vale sync` downloads the Google package, v0.7.2, and a 290 KB YAML grammar, which stay out of git.
+
+| Vale, on the 3 pages, the full spec, the README and the changelog | Baseline, 2026-12-03 | Repo setup |
+|---|---|---|
+| Errors | 57, all spelling; 43 of them words Vale didn't know | 64: word list 22, bare usernames 16, finding and test citations 14, placeholders with `YOUR_` 6, field names without code font 4, and 2 in the quickstart's hidden comment that copies the old `${NAME}` rule |
+| Warnings | 12 | 10: 2 real, 1 judgment call, 7 false alarms |
+| Suggestions | 111 | 111 |
+
+Claude Code tested each rule on a scratch page with planted mistakes, then checked that a fresh `vale sync` works, that absolute paths, as an editor passes them, match the same files, and that files outside the guide's scope get no alerts. Waiting for my decisions: which alerts fail a pull request, downloading the Google package or committing it, and the 5 rules.
+
+**Who did what**
+- **Me:** asked Claude Code to draft the setup.
+- **Claude Code:** drafted and tested it, using the 2026-11-29 survey of 41 repos' Vale configs and the baseline report.
+
+### 2026-12-04, later: Vale's setup decided
+
+Step 5 of step 6's plan is done.
+
+**Decisions (mine), as Claude Code recommended:**
+- **Only errors fail a pull request.** "To prevent unreliable PR blocking." In the draft's run, all 64 errors were real problems, while 7 of the 10 warnings were false alarms.
+- **`vale sync` downloads the Google package and the YAML grammar; the repo doesn't commit them.** "To keep third-party files out of the repo." In the 2026-11-29 survey, 6 of the 9 repos that use the Google package commit it.
+
+I approved the 5 rules as Claude Code drafted them: the word list, usernames in code font, no finding or test citations, placeholders without YOUR or MY, and shell variables with braces. Next: step 6, fixing the docs, with the 185 alerts from `npm run lint:prose` as the list.
+
+**Who did what**
+- **Me:** made the two decisions and approved the rules.
+- **Claude Code:** drafted the setup and the recommendations.
+
+### 2026-12-04, later: The quickstart and guides fixed
+
+Step 6 of step 6's plan, part 1 of 4. Claude Code fixed the quickstart and the 2 guides against the style guide, for my review.
+
+| The 3 pages | Before | After |
+|---|---|---|
+| Vale (`npm run lint:prose`) | 28 alerts: 22 errors, 4 warnings, 2 suggestions | 0 |
+| Docs test (`npm run test:docs`) | 30 of 30 steps pass | 30 of 30 steps pass |
+
+The fixes: "create a post" for "publish a post" (5); usernames in code font, with a noun, as in "the `alice` user" (12); `wck_API_KEY` and `USER_ID` as placeholders (4); the sample post's text in code font; WSL spelled out; 2 passives made active, 1 of which Vale missed; 2 colons after incomplete sentences; and 3 colons before page titles reworded, which Vale had flagged by mistake. The quickstart's hidden comment now points to the style guide instead of copying the old `${NAME}` rule. The create-a-post command's JSON body is now on separate lines, to fit 80 characters. The docs build passes, so renaming the "Publish a post" heading broke no link. All files together now give 157 alerts, down from 185.
+
+Still open: a line of `npm run dev`'s output is 83 characters (`scripts/dev.mjs:81`), and the page shows it as printed.
+
+**Who did what**
+- **Me:** asked Claude Code to start with the quickstart and guides.
+- **Claude Code:** fixed the pages, and ran Vale, the docs test and the docs build.
+
+### 2026-12-04, later: The README fixed
+
+Step 6 of step 6's plan, part 2 of 4.
+
+**Decision (mine):** the quickstart keeps the 83-character line of `npm run dev`'s output as printed. "It's not code and it's what gets printed out." The style guide's 80-character limit now applies to code lines, and says to show a program's output as it prints it.
+
+Claude Code fixed the README against the style guide, for my review.
+
+| `README.md` | Before | After |
+|---|---|---|
+| Vale (`npm run lint:prose`) | 36 alerts: 5 errors, 1 warning, 30 suggestions | 6 suggestions: 5 passives kept, because who acts doesn't matter, and 1 false alarm |
+| Code lines over 80 characters | 7 | 0 |
+
+The fixes: the 2 finding citations replaced by a pointer to `TESTING.md`; "endpoints" for "operations"; the `alice` user in code font; `wck_API_KEY`, now explained; JWT spelled out; "practice" for the British "practise"; 2 colons after incomplete sentences; an opening sentence that no longer starts with "weConect"; and 23 suggestions acted on (12 parentheses, 8 passives, 2 semicolons and 1 "tells"). The README now also lists the guides, `STYLE_GUIDE.md` and the Vale setup, and how to run `npm run lint:prose`. All files together now give 127 alerts, down from 157.
+
+**Who did what**
+- **Me:** decided to keep the output line, and asked Claude Code to move on to the README.
+- **Claude Code:** fixed the README, limited the line-length rule to code, and ran Vale.
+
+### 2026-12-05: The README's introduction, rewritten for hirers
+
+I asked whether the README's first sentence, "This repo uses weConect… to practice API documentation", was anthropomorphism or passive voice. It isn't passive, but it makes the repo the one practicing. I also asked how it would sound "to hirers looking at the repo".
+
+**Decision (mine), as Claude Code suggested:** the introduction is in first person and starts with what I did: "I documented the API of weConect…", without "In this repo", since the README is the repo's front page. A second paragraph says that I worked with Claude Code, made the decisions and reviewed the work, and that `PROCESS.md` records who did what. Claude Code suggested it because `CLAUDE.md` and this log show its part anyway. The old opening also claimed AI integrations, which haven't started (phases 7 and 12); the new one claims only what's done.
+
+The style guide's exceptions to Google now include first person in the README's introduction, where a Vale comment turns Google's first-person rule off. Without the comment, Vale gives 4 first-person warnings there.
+
+**Who did what**
+- **Me:** questioned the sentence, asked how it would sound to hirers, chose the opening without "In this repo", and asked for a concise Claude Code sentence.
+- **Claude Code:** drafted the introduction and the exception, and checked them with Vale.
+
+### 2026-12-05, later: My review of the README
+
+I raised 2 more problems in the README, and Claude Code fixed both.
+
+| What I raised | Change |
+|---|---|
+| The heading "The docs' text" is vague. Why not "Prose linting"? | "Prose linting": the usual name for the check, and it matches `npm run lint:prose` |
+| "Create a site from this repo": isn't the site already created? | It is: the sentence was the setup step from 2026-10-30. The paragraph now says how Netlify builds the live site, from `main`, with deploy previews for pull requests, and keeps one line for deploying your own copy |
+
+**Who did what**
+- **Me:** raised both problems and suggested the heading.
+- **Claude Code:** rewrote the heading and the paragraph, and checked them with Vale.
+
+### 2026-12-05, later: The changelog fixed
+
+Step 6 of step 6's plan, part 3 of 4. Claude Code rewrote `CHANGELOG.md` to my decisions 9 and 10, the 2026-12-04 rule on corrections, and no `[Unreleased]` section, for my review.
+
+| `CHANGELOG.md` | Before | After |
+|---|---|---|
+| Vale (`npm run lint:prose`) | 61 alerts: 20 errors, 4 warnings, 37 suggestions | 4 suggestions, kept: 3 "The API is unchanged" and 1 "deprecated" |
+| Version and update headings | 10 | 7 |
+| Entries | 36 | 24 |
+
+The changes: Keep a Changelog headings, such as `## [1.0.0] - 2026-10-30`; 3 whole updates and 3 more entries left out, for the quickstart, the guides, the sidebar and the sample data, wording changes, and how the docs were checked; 13 citations of findings and test cases removed, with the intro's sentence about evidence; lead-ins in the present tense, with the endpoint or page as the subject; "access token" for "login token" (3) and "sign in" for "log in". In 0.2.0, a new Security section holds the password leak and the likes on behalf of other users, which were under Fixed. The intro now says the format follows Keep a Changelog. All files together give 67 alerts, down from 127, and all 17 errors left are in the spec.
+
+**Who did what**
+- **Me:** asked Claude Code to proceed with the changelog.
+- **Claude Code:** rewrote it, and ran Vale.
+
+### 2026-12-05, later: The spec fixed, and the docs pass Vale
+
+Step 6 of step 6's plan, part 4 of 4: fixing the docs is done. Claude Code fixed the full spec against the style guide, for my review.
+
+| `openapi/weconect-v1.yaml` | Before | After |
+|---|---|---|
+| Vale (`npm run lint:prose`) | 60 alerts: 17 errors, 1 warning, 42 suggestions | 9 suggestions, kept: 6 success responses such as "The post was created.", as decision 4c says, and 3 "is signed with the wrong secret" |
+
+The fixes: "Sign in" for the internal endpoint's summary "Log in", and 6 more uses of "log in" or "login"; "create" for "publish" (4, 1 of which Vale missed); "endpoint" for "operation" (2); the 5 responses with two causes and two bodies now give each cause its own "if" sentence, and follow, unfollow, and like or unlike each got a second example, for an invalid ObjectId, copied from the committed captures; 13 descriptions now start with "The" or "A"; 16 example labels put field names, scopes and a header in code font; `wck_API_KEY`, now explained; JSON Web Token spelled out; the deprecated `userId` names its version, 0.2.0; and 33 suggestions acted on. The overview now says `TESTING.md` lists the known issues, not the test cases.
+
+After the change, `npm run lint:spec` passes and rebuilt the public spec, `npm run test:validate` passes 170 and skips 19, `npm run test:coverage` finds 58 of 58 responses and 221 of 221 fields in a capture, the docs build passes, and `npm run test:docs` passes 30 of 30 steps. `npm run lint:prose` passes on all 6 files: 0 errors, 0 warnings, 16 suggestions.
+
+Still open: the like endpoint's known issue, a crash that any user with a `write` key can cause, may count as a security bug under the style guide's rule once the API is deployed (phase 8).
+
+**Who did what**
+- **Me:** asked Claude Code to proceed with the spec.
+- **Claude Code:** fixed it, copied the new examples from the captures, and ran the checks above.
+
+### 2026-12-05, later: My review of the spec
+
+- **The new examples, checked against the captures.** A script compared the spec's 8 named `500` examples with `tests/captures/v1/`: the 6 new ones, for an unknown and an invalid ID on follow, unfollow, and like or unlike, and delete a post's 2. All 8 match field for field. Claude Code had typed the new ones from the captures without comparing them afterwards, and `npm run lint:spec` couldn't have caught a typo inside `error`, because `ErrorWithDetail` declares it as a plain `type: object`.
+- **The list-keys description, rewritten.** No Vale alert had asked for Claude Code's change, "without the keys themselves", and it wasn't clearer, so Claude Code reverted it. I then found the original unclear too: it says the endpoint returns the keys, then that the keys aren't returned. It now says what comes back, as the create endpoint does: "Returns the current user's API keys, newest first, with only the last four characters of each key." `npm run lint:spec` passes, the public spec is unchanged, and `npm run lint:prose` still gives 0 errors, 0 warnings and 16 suggestions.
+
+**Who did what**
+- **Me:** asked whether the new examples had been checked, questioned the list-keys change, and found the original wording unclear.
+- **Claude Code:** wrote the comparison script, reverted the change, rewrote the description, and reran the checks.
+
+### 2026-12-05, later: The README's credits
+
+**Decision (mine):** remove the README's History section: "it's not important for hirers to know. It's unnecessary information." Claude Code pointed out that the section also held the README's credits, which were part of my decision of 2026-10-26.
+
+- **Safak Kocaoglu stays credited,** in a new Credits section at the end: "if it might give a bad impression to a hirer, I guess it should be left there." 228 lines of his 2021 code are still in `api/` (`git blame -w`, 2026-10-26), and GitHub lists him as a contributor. My first thought was that his repo was public for anyone to use. Claude Code pointed out that a repo's license decides that, not its being public. His `package.json` says ISC, npm's default.
+- **Miracle Onyenma isn't credited in the README any more,** which changes the decision of 2026-10-26: "I paid him to improve the UI." None of that work is left, and the squashed frontend commit's message still credits him. Onyenma is out of Vale's vocabulary.
+
+**Who did what**
+- **Me:** removed the History section, and decided on the credits.
+- **Claude Code:** pointed out what the section credited and what decides reuse, added the Credits section, and updated Vale's vocabulary.
+
+### 2026-12-05, later: The CI job
+
+Step 7 of step 6's plan: Claude Code added a fourth job to `.github/workflows/spec.yml`, **Lint the prose**, for my review. It installs Vale 3.29.0 from its GitHub release, checks the download against the SHA-256 in the workflow, runs `vale sync`, then runs `npm run lint:prose`. As decided on 2026-12-04, only an error fails it. The SHA-256 matches the release's checksums file, and the binary inside is identical to the Vale installed here (`sha256sum`).
+
+| Local test | Result |
+|---|---|
+| The install step as written, with the workflow's SHA-256 | Passes, and adds Vale to the job's `PATH` |
+| The same step with a wrong SHA-256 | Fails before unpacking anything (exit 1) |
+| `vale sync`, then `npm run lint:prose`, in a clean copy of the working tree | Passes: 1 package and 1 grammar synced, then 0 errors, 0 warnings, 16 suggestions |
+| The same copy, with "weConnect" added to the README | Fails: 2 errors (exit 1) |
+
+The README lists the four jobs under a new heading after "Prose linting", the style guide's table says GitHub Actions runs the first five checks, and `CLAUDE.md`'s CI rule asks for a SHA-256 check on any downloaded tool.
+
+Still to do: the job runs on GitHub only once this work is in a pull request, and then the ruleset on `main` needs it as a required check.
+
+**Who did what**
+- **Me:** asked Claude Code to proceed with the CI job.
+- **Claude Code:** wrote the job, checked Vale's SHA-256 against the release, ran the tests above, and updated the README, the style guide, and `CLAUDE.md`.
+
+### 2026-12-05, later: "Match" corrected
+
+I noticed that "set up Vale to match it", in the commit message, implies that Vale checks every rule in the style guide. It checks Google's rules and six of the guide's own. Claude Code reworded the commit message, and the same claim in `.vale.ini`, `CLAUDE.md`, the README, the CI step's name, and the Phases row. The entries of 2026-12-03 and 2026-12-04 keep their wording.
+
+**Who did what**
+- **Me:** caught the claim in the commit message.
+- **Claude Code:** found the other 5 places and reworded them.

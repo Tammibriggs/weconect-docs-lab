@@ -1,0 +1,11 @@
+# Shell variables in STYLE_GUIDE.md: ${NAME}, not $NAME, so that the docs
+# test runs each command as readers' shells do. Commands are in code,
+# which Vale skips, so this rule reads the raw text.
+extends: existence
+message: "Write the shell variable '%s' with braces: ${NAME}, not $NAME."
+link: https://github.com/Tammibriggs/weconect-docs-lab/blob/main/STYLE_GUIDE.md#code-samples-and-examples
+level: error
+scope: raw
+nonword: true
+tokens:
+  - '\$[A-Z_][A-Z0-9_]*'
