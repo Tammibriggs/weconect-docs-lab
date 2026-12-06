@@ -16,8 +16,8 @@ Since 2026-10-30, each step after the launch adds one thing to the published doc
 | 2. Spec linting in CI | `lint:spec`, and a check that the public spec was rebuilt, on every pull request; deploy previews | Merged 2026-10-31 (pull request #1). The failing test (pull request #2) behaved as planned, and a ruleset now requires the check on `main`. The post was drafted on 2026-11-01 |
 | 3. Contract testing in CI | `test:capture`, `test:validate` and `test:coverage` on every pull request; a strict check for undocumented fields | Merged 2026-11-04 (pull request #3); the ruleset requires the check on `main`. The post was drafted on 2026-11-05 |
 | 4. Quickstart | Its own page, curl only, tested with Doc Detective; against the local API; replaces the overview's "Try it locally" section | Merged 2026-11-21 (pull request #7). All checks passed on GitHub, including Quickstart test in 25 s, which the ruleset now requires. The post was drafted on 2026-11-21 |
-| 5. How-to guides | "Find people and follow them" and "Show a feed with author names", in JavaScript, tested with Doc Detective, under a Guides heading in the sidebar | Built 2026-11-22 on the `guides` branch: both guides, their tests in the renamed **Docs test** job, and the Guides heading. Split into steps 2026-11-23. Merged 2026-11-27 (pull request #8); the post isn't written |
-| 6. Style guide and Vale | Prose linting on every pull request | Started 2026-12-03: the plan, a Vale baseline of 180 alerts with the unchanged Google package, the 43 existing writing rules collected, a reading list for the 14 decisions, and 12 of the rules sorted between the style guide and `CLAUDE.md`. On 2026-12-04, all 14 decisions made, and `STYLE_GUIDE.md` drafted by Claude Code, reviewed and approved by me, with `CLAUDE.md` pointing to it, and Vale set up to check part of it: 185 alerts, 64 of them errors (`npm run lint:prose`). The docs fixed: `npm run lint:prose` passes, with 16 suggestions left. The CI job added to `.github/workflows/spec.yml` and tested locally. Next: a pull request, so that it runs on GitHub |
+| 5. How-to guides | "Find people and follow them" and "Show a feed with author names", in JavaScript, tested with Doc Detective, under a Guides heading in the sidebar | Built 2026-11-22 on the `guides` branch: both guides, their tests in the renamed **Docs test** job, and the Guides heading. Split into steps 2026-11-23. Merged 2026-11-27 (pull request #8). The post is published |
+| 6. Style guide and Vale | Prose linting on every pull request | Started 2026-12-03: the plan, a Vale baseline of 180 alerts with the unchanged Google package, the 43 existing writing rules collected, a reading list for the 14 decisions, and 12 of the rules sorted between the style guide and `CLAUDE.md`. On 2026-12-04, all 14 decisions made, and `STYLE_GUIDE.md` drafted by Claude Code, reviewed and approved by me, with `CLAUDE.md` pointing to it, and Vale set up to check part of it: 185 alerts, 64 of them errors (`npm run lint:prose`). The docs fixed: `npm run lint:prose` passes, with 16 suggestions left. The CI job added to `.github/workflows/spec.yml` and tested locally. Merged 2026-12-05 (pull request #12), with all four checks passing; the ruleset now requires Lint the prose. The post was drafted on 2026-12-05 and is published |
 | 7. AI readers | `llms.txt`, Markdown versions of pages, a docs MCP server | Not started |
 | 8. Sandbox | Deploy the API (Render, MongoDB Atlas) with sample data; turn "Send API Request" back on; move the quickstart to the sandbox. First: password hashing, the `likes` fix (1.0.1), `NODE_ENV=production`, security updates to dependencies | Not started |
 | 9. Tutorial | For example, a command-line feed reader | Not started |
@@ -1582,6 +1582,8 @@ All 6 guides that set a placeholder format differ from Google's. New facts for t
 - **Me:** had already read the style guides, and asked for the reading list.
 - **Claude Code:** researched Google's guide, 10 others and 3 agent files with five subagents, rechecked their quotes, checked weConect's wording and the app's, and wrote the list.
 
+**Note (2026-12-05):** the guides I'd read myself were about four, including Elastic's, Coder's and Mintlify's. Reading them is when I noticed that some guides repeat their base guide's rules, the question that the reading list's "Why the guides repeat Google" answers.
+
 ### 2026-12-03, later: Which rules go in the style guide
 
 I noticed that some of the 43 existing rules aren't about how a page reads. Claude Code suggested a test: a rule goes in the style guide if you need it while writing or reviewing a page and it changes what the reader sees. It stays in `CLAUDE.md` if it's a step that keeps files in sync, a detail of how the site or spec is built, or a fact about the API that will change.
@@ -1920,3 +1922,52 @@ I noticed that "set up Vale to match it", in the commit message, implies that Va
 **Who did what**
 - **Me:** caught the claim in the commit message.
 - **Claude Code:** found the other 5 places and reworded them.
+
+### 2026-12-05, later: Pull request #12, and step 6's post
+
+I force-pushed the amended commit from VS Code's terminal and opened pull request #12. Claude Code had amended the commit without checking that I'd already pushed it, so the push had to be forced, and its own push failed, because its shell has no GitHub sign-in. All four checks passed on the pull request: Lint the spec, Lint the prose, Contract tests, and Docs test, as I reported from GitHub.
+
+Claude Code drafted step 6's post, for hirers, in the format of steps 3 to 5: `~/Documents/weconect-posts/step-6-post.txt`, 370 words (`wc -w`). Its numbers come from this log, `STYLE_GUIDE.md`, the reading list, and `npm run lint:prose`. Its style guide link works once the pull request is merged.
+
+**Who did what**
+- **Me:** asked to see the changes before the push, force-pushed, opened the pull request, reported the checks, and asked for the post.
+- **Claude Code:** amended the commit, drafted the pull request's title and description, and drafted the post.
+
+### 2026-12-05, later: Step 6's post, rewritten to my outline
+
+I asked for a post that reads like someone learning, and gave Claude Code an outline: what a style guide is for, the guides I read, the rules they repeat, when a rule earns its place in a style guide, Vale and its before and after, and what I gained. Claude Code rewrote the post in that order (`~/Documents/weconect-posts/step-6-post-v2.txt`, 2,444 characters by a Python count) and made its image from the top of `STYLE_GUIDE.md` (`~/Documents/weconect-posts/style-guide-portrait.png`, 2080 × 2400 px, the size of step 5's).
+
+**Decision (mine):** the post names the guides I read myself, not the AI comparison, because my own reading is where I noticed that some guides repeat rules.
+
+**Decision (mine):** Mintlify, not Kubernetes, is the example of a guide that repeats its base guide's rules, because Kubernetes doesn't name a base guide.
+
+Claude Code filled in the two reasons that guides repeat rules, from the reading list, and one weConect example for each point. At my request, the third example became the API key's placeholder, `wck_API_KEY`, instead of JWT. Claude Code also re-ran today's Vale setup on the docs from before step 6 (`f2be671`): 64 errors, 10 warnings and 111 suggestions, as this log records, once "Onyenma" is back in the vocabulary (65 errors without it).
+
+**Who did what**
+- **Me:** wrote the outline, read about four of the guides myself, chose Mintlify as the example, and asked for another example and the image.
+- **Claude Code:** rewrote the post, checked its numbers and quotes, including Mintlify's guide, ran Vale and two writing scanners on it, and made the image.
+
+### 2026-12-05, later: Two claims about Google's rules corrected
+
+I asked whether Vale really "applies Google's rules", and whether the style guide's "the rules from Google's guide that come up most often here" is true. Neither held:
+
+| Claim | What the repo shows |
+|---|---|
+| Vale applies Google's rules | Vale's Google package has 36 rules (`.vale/Google/`), for what a text pattern can catch, such as passive voice and punctuation. A test page through the project's Vale setup shows that 6 of the word list's 7 entries fail the check when broken: 5 through the word-list rule, and the product's spelling through the vocabulary. JWT gets only a suggestion |
+| The guide repeats the Google rules that come up most often | No count backs "most often". Vale's run on the docs from before step 6 (`f2be671`) shows Google's rules on parentheses (33 alerts), semicolons (15) and colons (5), which the guide doesn't repeat, and no alerts for sentence-case headings, which it does |
+
+The README, `STYLE_GUIDE.md`'s Automated checks table, `.vale.ini` and `CLAUDE.md` now say "some of Google's rules", which also corrects the wording in "Match" corrected. The guide's introduction now says it "contains weConect's own rules and repeats some of Google's rules". The post and its image changed to match. The Automated checks table now says "the word list except JWT": Vale reads files, not the pages the site builds from them, so it can't tell which mention is the first on each page. `npm run lint:prose`: 0 errors, 0 warnings, 16 suggestions, as before.
+
+**Who did what**
+- **Me:** asked both questions, and chose the new wording, which gives no reason for the repeated rules.
+- **Claude Code:** had written both claims, checked them against the repo and Vale's output, made the changes, and remade the image.
+
+### 2026-12-06: Step 6 finished
+
+Pull request #12 was merged on 2026-12-05, before the branch's last two commits were made (`git log`). They hold this log's three entries from "Pull request #12, and step 6's post" to "Two claims about Google's rules corrected", and that entry's corrections to the README, `STYLE_GUIDE.md`, `.vale.ini` and `CLAUDE.md`. They go to `main` in a second pull request from the same branch, with this entry.
+
+The ruleset on `main` requires all four checks, Lint the prose included (GitHub's rules for `main`, read on 2026-12-06). The step 5 and step 6 posts are published.
+
+**Who did what**
+- **Me:** merged pull request #12, added Lint the prose to the ruleset, and published both posts.
+- **Claude Code:** found that the two commits weren't on `main`, and read the ruleset's checks from GitHub.

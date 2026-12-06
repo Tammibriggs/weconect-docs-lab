@@ -79,7 +79,7 @@ The `--ignore-scripts` flag skips browser downloads that the test doesn't need. 
 
 ### Prose linting
 
-[Vale](https://vale.sh/) checks the text of the quickstart, the guides, the full spec, this README, and the changelog for some of the rules in [`STYLE_GUIDE.md`](STYLE_GUIDE.md). It applies Google's rules, through Vale's Google package, and six of the guide's own, through the rules and vocabulary in `.vale/`. Install Vale 3.29.0, then run the following commands:
+[Vale](https://vale.sh/) checks the text of the quickstart, the guides, the full spec, this README, and the changelog for some of the rules in [`STYLE_GUIDE.md`](STYLE_GUIDE.md). It applies some of Google's rules, through Vale's Google package, and six of the guide's own, through the rules and vocabulary in `.vale/`. Install Vale 3.29.0, then run the following commands:
 
 ```bash
 vale sync            # once: downloads the Google package and a YAML grammar

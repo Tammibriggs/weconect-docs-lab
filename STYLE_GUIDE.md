@@ -8,7 +8,7 @@ This guide is for anyone who writes or reviews weConect's documentation. It cove
 
 ## Base style guides
 
-The weConect docs follow the [Google developer documentation style guide](https://developers.google.com/style). This guide contains weConect's own rules, and the rules from Google's guide that come up most often here. If this guide and Google's disagree, follow this guide. For anything neither covers, follow Google's [reference hierarchy](https://developers.google.com/style#reference-hierarchy).
+The weConect docs follow the [Google developer documentation style guide](https://developers.google.com/style). This guide contains weConect's own rules and repeats some of Google's rules. If this guide and Google's disagree, follow this guide. For anything neither covers, follow Google's [reference hierarchy](https://developers.google.com/style#reference-hierarchy).
 
 For `CHANGELOG.md`, [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) fills the gaps that Google leaves. See [Changelog and README](#changelog-and-readme).
 
@@ -141,7 +141,7 @@ These commands check some of this guide's rules. GitHub Actions runs the first f
 | `npm run test:validate` | That each tested response matches the reference, with no field that the reference doesn't list. |
 | `npm run test:coverage` | That every response and field in the reference appears in a tested response. |
 | `npm run test:docs` | That the commands and code on the quickstart and guides work: it starts the API, runs them, and checks the key parts of their output. |
-| `npm run lint:prose` | The text of the files this guide covers, with Vale. It checks Google's rules, through Vale's Google package, and these rules from this guide: the word list, the product's spelling, usernames in code font, placeholders without `YOUR` or `MY`, shell variables with braces, and no finding or test citations. Any error fails it. |
+| `npm run lint:prose` | The text of the files this guide covers, with Vale. It checks some of Google's rules, through Vale's Google package, and these rules from this guide: the word list except JWT, the product's spelling, usernames in code font, placeholders without `YOUR` or `MY`, shell variables with braces, and no finding or test citations. Any error fails it. |
 | `cd docs && npm run build` | That every link and anchor on the docs site works. |
 
 Nothing checks the other rules automatically, so reviewers check them.
