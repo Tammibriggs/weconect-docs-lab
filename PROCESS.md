@@ -2020,3 +2020,5 @@ Claude Code suggested the agent test, the order and the MCP server's move. The e
 **Who did what**
 - **Me:** asked whether CI should rebuild the public spec, chose the hook, and had it stop the commit instead of replacing hand edits.
 - **Claude Code:** compared the options, wrote the hook and the install script, tested them, and updated `README.md` and `CLAUDE.md`.
+
+**Checked by me on 2026-12-10,** on a throwaway branch, following Claude Code's steps: 6 of 6 tests behaved as expected. A commit without the spec, and one with an internal change, went through as they were; a public change added the rebuilt public spec; a hand edit and unstaged changes to the full spec stopped the commit; and a commit with `--no-verify` left a stale public spec, which the Lint the spec job's check (`git diff --exit-code`) caught after `npm run lint:spec`.
