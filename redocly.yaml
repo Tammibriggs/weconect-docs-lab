@@ -9,7 +9,7 @@ extends:
 rules:
   # The repo has no license yet. Turn this back on when it does.
   info-license: off
-  # The API runs only on localhost until it's deployed (step 7 in PROCESS.md).
+  # The API runs only on localhost until it's deployed (the Sandbox step in PROCESS.md).
   # Turn this back on then.
   no-server-example.com: off
 
