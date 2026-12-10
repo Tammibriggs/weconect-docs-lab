@@ -6,7 +6,7 @@ Entries are in date order, newest last. Every number names the file or command i
 
 ## Phases
 
-Since 2026-10-30, each step after the launch adds one thing to the published docs and gets one post. The table replaced the six phases planned on 2026-10-22; the entry of 2026-10-30 explains why. Steps 7 to 10 changed order on 2026-11-29; earlier entries use the old numbers.
+Since 2026-10-30, each step after the launch adds one thing to the published docs and gets one post. The table replaced the six phases planned on 2026-10-22; the entry of 2026-10-30 explains why. Steps 7 to 10 changed order on 2026-11-29, and steps 8 to 12 on 2026-12-07; earlier entries use the old numbers.
 
 | Step | What it covers | Status |
 |---|---|---|
@@ -18,13 +18,13 @@ Since 2026-10-30, each step after the launch adds one thing to the published doc
 | 4. Quickstart | Its own page, curl only, tested with Doc Detective; against the local API; replaces the overview's "Try it locally" section | Merged 2026-11-21 (pull request #7). All checks passed on GitHub, including Quickstart test in 25 s, which the ruleset now requires. The post was drafted on 2026-11-21 |
 | 5. How-to guides | "Find people and follow them" and "Show a feed with author names", in JavaScript, tested with Doc Detective, under a Guides heading in the sidebar | Built 2026-11-22 on the `guides` branch: both guides, their tests in the renamed **Docs test** job, and the Guides heading. Split into steps 2026-11-23. Merged 2026-11-27 (pull request #8). The post is published |
 | 6. Style guide and Vale | Prose linting on every pull request | Started 2026-12-03: the plan, a Vale baseline of 180 alerts with the unchanged Google package, the 43 existing writing rules collected, a reading list for the 14 decisions, and 12 of the rules sorted between the style guide and `CLAUDE.md`. On 2026-12-04, all 14 decisions made, and `STYLE_GUIDE.md` drafted by Claude Code, reviewed and approved by me, with `CLAUDE.md` pointing to it, and Vale set up to check part of it: 185 alerts, 64 of them errors (`npm run lint:prose`). The docs fixed: `npm run lint:prose` passes, with 16 suggestions left. The CI job added to `.github/workflows/spec.yml` and tested locally. Merged 2026-12-05 (pull request #12), with all four checks passing; the ruleset now requires Lint the prose. The post was drafted on 2026-12-05 and is published |
-| 7. AI readers | `llms.txt`, Markdown versions of pages, a docs MCP server | Not started |
-| 8. Sandbox | Deploy the API (Render, MongoDB Atlas) with sample data; turn "Send API Request" back on; move the quickstart to the sandbox. First: password hashing, the `likes` fix (1.0.1), `NODE_ENV=production`, security updates to dependencies | Not started |
-| 9. Tutorial | For example, a command-line feed reader | Not started |
-| 10. Version 1.1.0 | Opt-in pagination and an `after` filter on the timeline and a user's posts; deprecating like; "Added in 1.1" and "Deprecated in 1.1" notes | Not started |
-| 11. Version 2.0.0 | Findings 8, 27 and 28, the timeline in date order, a default page size, removing like from the public API and making Get a single post public, upgrading Express and Mongoose; versioned docs, a migration guide, deprecating v1, `oasdiff` | Not started |
-| 12. AI automation | AutoDoc flags docs affected by each pull request | Not started |
-| 13. Developer experience | Code samples in more languages, SDKs, search, analytics, feedback; AsyncAPI for messaging | Not started |
+| 7. AI readers | A fixed set of developer tasks that AI agents do from the docs, scored before and after fixes such as `llms.txt` and Markdown versions of pages | Not started |
+| 8. Docs updates with AI | Find the docs each pull request affects and draft the updates with AI, trying different tools and approaches, AutoDoc among them. I review every draft. Tried first on deliberate API changes on a branch, then on every change to the API in steps 9, 11 and 12 | Not started |
+| 9. Sandbox | Deploy the API (Render, MongoDB Atlas) with sample data; turn "Send API Request" back on; move the quickstart to the sandbox. First: password hashing, the `likes` fix (1.0.1), `NODE_ENV=production`, security updates to dependencies | Not started |
+| 10. Tutorial | For example, a command-line feed reader | Not started |
+| 11. Version 1.1.0 | Opt-in pagination and an `after` filter on the timeline and a user's posts; deprecating like; "Added in 1.1" and "Deprecated in 1.1" notes | Not started |
+| 12. Version 2.0.0 | Findings 8, 27 and 28, the timeline in date order, a default page size, removing like from the public API and making Get a single post public, upgrading Express and Mongoose; versioned docs, a migration guide, deprecating v1, `oasdiff` | Not started |
+| 13. Developer experience | Code samples in more languages, SDKs, search, analytics, feedback; AsyncAPI for messaging; a docs MCP server | Not started |
 | Side project: frontend redesign | Design system, app shell, every page rebuilt; sessions, accessibility and performance fixes in `web/` | Done 2026-10-25, committed 2026-10-26; not yet reviewed by me |
 
 ## Key numbers
@@ -1971,3 +1971,26 @@ The ruleset on `main` requires all four checks, Lint the prose included (GitHub'
 **Who did what**
 - **Me:** merged pull request #12, added Lint the prose to the ruleset, and published both posts.
 - **Claude Code:** found that the two commits weren't on `main`, and read the ruleset's checks from GitHub.
+
+### 2026-12-07: An agent test in step 7, and docs updates with AI in step 8
+
+| Step | Before | Now |
+|---|---|---|
+| AI readers | 7: build `llms.txt`, Markdown pages and a docs MCP server | 7: score AI agents on developer tasks done from the docs, before and after fixes such as `llms.txt` and Markdown pages |
+| Docs updates with AI | 12, "AI automation": AutoDoc flags the docs each pull request affects | 8: find the affected docs and draft the updates, trying different tools and approaches, AutoDoc among them; I review every draft |
+| Sandbox, tutorial, 1.1.0, 2.0.0 | 8 to 11 | 9 to 12 |
+| Docs MCP server | Step 7 | Step 13 |
+
+Earlier entries use the old numbers; this table and the one of 2026-11-29 map them. `redocly.yaml`'s comment, which still said step 7, now names the Sandbox step instead of a number.
+
+AutoDoc, the agent from my article [Automate Doc Maintenance](https://dev.to/tammibriggs/automate-doc-maintenance-detect-and-update-outdated-docs-using-algolia-mcp-server-n8n-and-llm-5bf7) (July 2025), is one of the tools to try. From step 9 on, the tool or approach being tried drafts the docs update for each change to the API, instead of the Claude Code session that changed the code.
+
+**Decision (mine):** the new order. "The new step order is to fit my positioning, goal and focus."
+
+**Decision (mine):** step 8 isn't named for AutoDoc. "I plan to experiment and explore different tools and approaches. It's part of my niche and focus area, so I'll be trying out different things."
+
+Claude Code suggested the agent test, the order and the MCP server's move. The endpoint pages give step 7 a problem to measure: their parameters, fields and examples aren't in the HTML until JavaScript runs (entry of 2026-11-29, "The docs' addresses and icon"). Step 7 still comes before the sandbox, because code an agent writes can run against `npm run dev`. Step 8 moves up so it's running before steps 9, 11 and 12 change the API, and it starts on deliberate changes: only 3 commits so far change `api/` together with the spec, the docs or the changelog, and each mixes in other work (`git log`). An agent uses a docs MCP server only after a developer adds it to their tools, so it waits.
+
+**Who did what**
+- **Me:** asked whether I could try AI-drafted docs updates in weConect before other projects, decided the order, and chose to try different tools in step 8 rather than only AutoDoc.
+- **Claude Code:** suggested the agent test, the order and the MCP server's move, checked the commit history, and updated this file and `redocly.yaml`.
