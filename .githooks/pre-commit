@@ -1,0 +1,53 @@
+#!/bin/sh
+# Rebuilds the public spec when a commit changes the full spec or redocly.yaml,
+# and adds it to the commit, so the committed public spec can't fall behind.
+# It never overwrites changes to the public spec that a rebuild wouldn't make,
+# such as hand edits: it stops the commit instead. CI's "Check that the
+# committed public spec is up to date" step stays as the backstop.
+# `npm install` sets this hook up (scripts/install-hooks.mjs).
+# To skip it once: git commit --no-verify
+
+PUBLIC=openapi/weconect-public.yaml
+SOURCES="openapi/weconect-v1.yaml redocly.yaml"
+
+# Only for commits that touch the spec or the Redocly settings
+git diff --cached --name-only | grep -qE '^(openapi/|redocly\.yaml$)' || exit 0
+
+# The rebuild reads the files on disk, so they must match what's committed
+if ! git diff --quiet -- $SOURCES; then
+  echo "pre-commit: openapi/weconect-v1.yaml or redocly.yaml has changes that aren't staged."
+  echo "Stage or stash them, so the public spec is rebuilt from what you're committing."
+  exit 1
+fi
+
+# Build to a scratch file inside .git, so the public spec isn't touched yet
+rebuilt="$(git rev-parse --git-dir)/weconect-public.rebuilt.yaml"
+trap 'rm -f "$rebuilt"' EXIT
+if ! output=$(./node_modules/.bin/redocly bundle public -o "$rebuilt" 2>&1); then
+  echo "$output"
+  echo "pre-commit: couldn't rebuild $PUBLIC. Run npm install, or commit with --no-verify and let CI check the spec."
+  exit 1
+fi
+
+if ! cmp -s "$rebuilt" "$PUBLIC"; then
+  # Safe to replace only if the public spec has no changes since the last commit
+  if git diff --quiet HEAD -- "$PUBLIC" && git diff --cached --quiet -- "$PUBLIC"; then
+    cp "$rebuilt" "$PUBLIC"
+  else
+    echo "pre-commit: $PUBLIC has changes that a rebuild from the full spec would replace, so the commit was stopped."
+    echo "If you edited it by hand, move those edits to openapi/weconect-v1.yaml: the public spec is generated from it."
+    echo "If the changes came from an earlier npm run build:spec, run it again and commit."
+    exit 1
+  fi
+fi
+
+if ! git diff --quiet -- "$PUBLIC"; then
+  git add "$PUBLIC"
+  echo "pre-commit: rebuilt $PUBLIC from the full spec and added it to the commit."
+fi
+
+# Adding the rebuilt file can undo the only staged change
+if git diff --cached --quiet; then
+  echo "pre-commit: nothing left to commit, so the commit was stopped."
+  exit 1
+fi

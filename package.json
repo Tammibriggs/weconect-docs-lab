@@ -11,7 +11,8 @@
     "test:docs": "cd tests/docs && npm test",
     "lint:spec": "redocly lint full && npm run --silent build:spec && redocly lint openapi/weconect-public.yaml",
     "lint:prose": "vale README.md CHANGELOG.md docs/content/quickstart.md docs/content/guides openapi/weconect-v1.yaml",
-    "build:spec": "redocly bundle public -o openapi/weconect-public.yaml"
+    "build:spec": "redocly bundle public -o openapi/weconect-public.yaml",
+    "prepare": "node scripts/install-hooks.mjs"
   },
   "devDependencies": {
     "@redocly/cli": "2.69.0",

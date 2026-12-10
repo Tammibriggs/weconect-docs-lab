@@ -42,6 +42,8 @@ npm run build:spec     # rebuild only the public spec
 
 The first `test:capture` downloads MongoDB 6.0, which is about 55 MB, to `~/.cache/mongodb-binaries`.
 
+`npm install` also sets up a Git pre-commit hook from `.githooks/`. When a commit changes the full spec or `redocly.yaml`, the hook rebuilds the public spec and adds it to the commit. If either file has changes that you haven't staged, the hook stops the commit, because the rebuilt spec would include them. It also stops the commit if the public spec has changes that a rebuild would replace, such as edits by hand, so they aren't lost.
+
 `test:validate` fails if a response has a field the spec doesn't list. A field whose schema is a plain `type: object`, such as a raw database error, can hold anything.
 
 To refresh the committed evidence after an API change, run `npm run test:capture -- --out tests/captures/v1`, review the diff, and update the spec to match.
@@ -92,7 +94,7 @@ Any error fails the check, but warnings and suggestions don't.
 
 On every pull request and every push to `main`, GitHub Actions runs four jobs:
 
-- **Lint the spec** runs `npm run lint:spec` and fails if the committed public spec is out of date. Any lint warning fails the check: `redocly.yaml` extends `recommended-strict`, and turns off the two rules that don't apply yet.
+- **Lint the spec** runs `npm run lint:spec` and fails if the committed public spec is out of date. The pre-commit hook keeps it up to date, so this check catches commits made without the hook, such as edits on GitHub. Any lint warning fails the check: `redocly.yaml` extends `recommended-strict`, and turns off the two rules that don't apply yet.
 - **Lint the prose** installs Vale 3.29.0, then runs `vale sync` and `npm run lint:prose`.
 - **Contract tests** runs every case against the API with `test:capture`, then checks those new captures with `test:validate` and `test:coverage`.
 - **Docs test** runs `npm run test:docs`.
