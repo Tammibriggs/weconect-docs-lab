@@ -74,6 +74,7 @@ Problems I found by using the app, testing in Postman, or reading the docs next 
 | 2026-10-29 | "Possibly none" on list a user's posts was vague | Reading the docs | 4 descriptions rewritten |
 | 2026-10-29 | Delete a post returned `500 {}` for `{{bobPostId}`, a variable missing a brace | Postman | Finding 28, planned for 2.0.0 |
 | 2026-10-30 | Claude Code said `test:validate` checks that everything returned is documented, yet an undocumented field passes it | My question | Claim and code comment corrected; strict check planned for step 3 |
+| 2026-12-11 | An Authentication section at the end of the overview that isn't in the spec's `info` | Reading the docs | The plugin's generated section, which repeated the overview's own and had the same id; removed |
 
 ## Log
 
@@ -2022,3 +2023,19 @@ Claude Code suggested the agent test, the order and the MCP server's move. The e
 - **Claude Code:** compared the options, wrote the hook and the install script, tested them, and updated `README.md` and `CLAUDE.md`.
 
 **Checked by me on 2026-12-10,** on a throwaway branch, following Claude Code's steps: 6 of 6 tests behaved as expected. A commit without the spec, and one with an internal change, went through as they were; a public change added the rebuilt public spec; a hand edit and unstaged changes to the full spec stopped the commit; and a commit with `--no-verify` left a stale public spec, which the Lint the spec job's check (`git diff --exit-code`) caught after `npm run lint:spec`.
+
+### 2026-12-11: The overview's second Authentication section removed
+
+I noticed an Authentication section at the end of the overview that isn't in the spec's `info`. Claude Code traced it to `docusaurus-plugin-openapi-docs`, which adds a section built from `components.securitySchemes` after the overview's description. It repeated the overview's own Authentication section in the OpenAPI format's terms, such as "Security Scheme Type: http", and its heading had the same id, `authentication`: 2 on the built page and 2 on the live site (`curl`). The sidebar's link worked only because browsers go to the first.
+
+**Decision (mine):** remove the generated section, because "it doesn't make sense to have two authentication sections on the page."
+
+**What changed:** `docs/docusaurus.config.js` gives the plugin its own `createInfoPageMD` (`markdownGenerators`), which calls the plugin's function without the security schemes. The scheme stays in the spec, for tools that read it.
+
+**Result,** with `cd docs && npm run build`: of the 40 generated reference files, only the overview's changed, losing the section's 50 lines. The built overview has 1 `id="authentication"`, down from 2, and keeps its Export button, version and other headings.
+
+The first build failed: the generated pages were deleted about 35 seconds into webpack's compile, by something outside the build that Claude Code couldn't identify. The second, with the folder checked every 5 seconds, kept all 40 files and passed.
+
+**Who did what**
+- **Me:** noticed the section, asked why it was there, and decided to remove it.
+- **Claude Code:** traced it to the plugin, found the duplicate id, made the change, and built and checked the site.
