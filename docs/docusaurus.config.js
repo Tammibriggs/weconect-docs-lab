@@ -4,6 +4,8 @@
 // copies the spec to static/ so the site serves it for download. `npm start`
 // and `npm run build` run it first, so the pages always match the spec.
 
+import { createInfoPageMD } from 'docusaurus-plugin-openapi-docs/lib/markdown/index.js';
+
 const repo = 'https://github.com/Tammibriggs/weconect-docs-lab';
 
 /** @type {import('@docusaurus/types').Config} */
@@ -62,6 +64,14 @@ export default {
             // reach. Turn it back on when the sandbox exists.
             hideSendButton: true,
             sidebarOptions: { groupPathsBy: 'tag', categoryLinkSource: 'tag' },
+            // The overview has its own Authentication section. Without this, the
+            // plugin adds a second one, built from the spec's security scheme, under
+            // a heading with the same id. The import above isn't a documented path:
+            // if an upgrade moves it, the build fails.
+            markdownGenerators: {
+              createInfoPageMD: (page) =>
+                createInfoPageMD({ ...page, securitySchemes: undefined }),
+            },
           },
         },
       },
