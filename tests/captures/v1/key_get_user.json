@@ -3,7 +3,7 @@
   "group": "Get a user",
   "request": {
     "method": "GET",
-    "path": "/api/users/6aebf455812a1235fe991e52/user",
+    "path": "/api/users/6b33ff70579af6eca1e7da48/user",
     "headers": {
       "Authorization": "Bearer <redacted API key>"
     }
@@ -20,15 +20,15 @@
         "coverPicture": {},
         "followers": [],
         "followings": [
-          "6aebf455812a1235fe991e50"
+          "6b33ff70579af6eca1e7da46"
         ],
         "isAdmin": false,
-        "_id": "6aebf455812a1235fe991e52",
+        "_id": "6b33ff70579af6eca1e7da48",
         "username": "bob",
-        "createdAt": "2026-11-05T03:13:25.894Z",
+        "createdAt": "2026-12-29T18:44:00.729Z",
         "__v": 0
       }
     }
   },
-  "durationMs": 34
+  "durationMs": 11
 }

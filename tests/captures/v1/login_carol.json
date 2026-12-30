@@ -25,14 +25,14 @@
         "followers": [],
         "followings": [],
         "isAdmin": false,
-        "_id": "6aebf456812a1235fe991e54",
+        "_id": "6b33ff71579af6eca1e7da4a",
         "username": "carol",
-        "createdAt": "2026-11-05T03:13:26.218Z",
-        "updatedAt": "2026-11-05T03:13:26.218Z",
+        "createdAt": "2026-12-29T18:44:01.044Z",
+        "updatedAt": "2026-12-29T18:44:01.044Z",
         "__v": 0,
         "accessToken": "<redacted JWT>"
       }
     }
   },
-  "durationMs": 27
+  "durationMs": 12
 }

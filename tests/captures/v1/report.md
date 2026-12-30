@@ -1,8 +1,6 @@
-# Capture run 2026-11-20T10-37-23
+# Capture run 2026-12-29T18-43-58
 
 189 cases, 189 as expected, 0 different, 1 server restart(s).
-
-Only the 3 Get a post cases changed in this run (`post_get_unknown`, `post_get_invalid_id`, `post_get_12_char_id`), so only their captures were replaced. The other 186 captures are from run 2026-11-05T03-13-23, which returned the same statuses, so the spec's example IDs still match them.
 
 | Case | Group | Expected | Got | Note |
 |---|---|---|---|---|
@@ -59,7 +57,7 @@ Only the 3 Get a post cases changed in this run (`post_get_unknown`, `post_get_i
 | post_create_for_other_user | Create a post | 403 | 403 |  |
 | post_create_bad_image | Create a post | 403 | 403 |  |
 | post_create_long_desc | Create a post | 200 | 200 | The model says max 500; is it enforced? |
-| post_create_preset_likes | Create a post | 200 | 200 | Can the client set fields it shouldn't, such as likes? |
+| post_create_preset_likes | Create a post | 200 | 200 | Fixed in 1.0.1: likes in the body is ignored; it was saved before (finding 3) |
 | post_get | Get a post | 200 | 200 |  |
 | post_get_unknown | Get a post | 404 | 404 | Fixed 2026-11-20: was 200 with data: null (finding 12) |
 | post_get_invalid_id | Get a post | 400 | 400 | Fixed 2026-11-20: was 500 (finding 8) |

@@ -3,7 +3,7 @@
   "group": "Like a post",
   "request": {
     "method": "PUT",
-    "path": "/api/posts/6aebf464812a1235fe991e87/like",
+    "path": "/api/posts/6b33ff7e579af6eca1e7da7d/like",
     "headers": {
       "Content-Type": "application/json"
     },
@@ -19,5 +19,5 @@
       "message": "You are not authenticated!"
     }
   },
-  "durationMs": 6
+  "durationMs": 7
 }

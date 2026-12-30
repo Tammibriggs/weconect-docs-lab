@@ -3,7 +3,7 @@
   "group": "Get a post",
   "request": {
     "method": "GET",
-    "path": "/api/posts/6aebf463812a1235fe991e83/single",
+    "path": "/api/posts/6b33ff7e579af6eca1e7da79/single",
     "headers": {
       "Authorization": "Bearer <redacted JWT>"
     }
@@ -18,14 +18,14 @@
       "data": {
         "likes": [],
         "comments": [],
-        "_id": "6aebf463812a1235fe991e83",
-        "userId": "6aebf455812a1235fe991e50",
+        "_id": "6b33ff7e579af6eca1e7da79",
+        "userId": "6b33ff70579af6eca1e7da46",
         "desc": "Hello from Alice",
-        "createdAt": "2026-11-05T03:13:39.623Z",
-        "updatedAt": "2026-11-05T03:13:39.623Z",
+        "createdAt": "2026-12-29T18:44:14.370Z",
+        "updatedAt": "2026-12-29T18:44:14.370Z",
         "__v": 0
       }
     }
   },
-  "durationMs": 12
+  "durationMs": 16
 }

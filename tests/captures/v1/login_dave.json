@@ -26,14 +26,14 @@
         "followers": [],
         "followings": [],
         "isAdmin": false,
-        "_id": "6aebf458812a1235fe991e58",
+        "_id": "6b33ff73579af6eca1e7da4e",
         "username": "dave",
-        "createdAt": "2026-11-05T03:13:28.776Z",
-        "updatedAt": "2026-11-05T03:13:28.776Z",
+        "createdAt": "2026-12-29T18:44:03.571Z",
+        "updatedAt": "2026-12-29T18:44:03.571Z",
         "__v": 0,
         "accessToken": "<redacted JWT>"
       }
     }
   },
-  "durationMs": 20
+  "durationMs": 13
 }

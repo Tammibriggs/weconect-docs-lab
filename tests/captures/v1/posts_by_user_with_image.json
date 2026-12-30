@@ -4,7 +4,7 @@
   "note": "Added 2026-10-28: alice's posts include one with an image",
   "request": {
     "method": "GET",
-    "path": "/api/posts/6aebf455812a1235fe991e50",
+    "path": "/api/posts/6b33ff70579af6eca1e7da46",
     "headers": {
       "Authorization": "Bearer <redacted JWT>"
     }
@@ -18,25 +18,23 @@
       "status": "ok",
       "data": [
         {
-          "likes": [
-            "6aebf456812a1235fe991e54"
-          ],
+          "likes": [],
           "comments": [],
-          "_id": "6aebf465812a1235fe991e8b",
-          "userId": "6aebf455812a1235fe991e50",
+          "_id": "6b33ff80579af6eca1e7da81",
+          "userId": "6b33ff70579af6eca1e7da46",
           "desc": "Already liked",
-          "createdAt": "2026-11-05T03:13:41.815Z",
-          "updatedAt": "2026-11-05T03:13:41.815Z",
+          "createdAt": "2026-12-29T18:44:16.549Z",
+          "updatedAt": "2026-12-29T18:44:16.549Z",
           "__v": 0
         },
         {
           "likes": [],
           "comments": [],
-          "_id": "6aebf465812a1235fe991e89",
-          "userId": "6aebf455812a1235fe991e50",
+          "_id": "6b33ff80579af6eca1e7da7f",
+          "userId": "6b33ff70579af6eca1e7da46",
           "desc": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-          "createdAt": "2026-11-05T03:13:41.498Z",
-          "updatedAt": "2026-11-05T03:13:41.498Z",
+          "createdAt": "2026-12-29T18:44:16.236Z",
+          "updatedAt": "2026-12-29T18:44:16.236Z",
           "__v": 0
         },
         {
@@ -46,25 +44,25 @@
           },
           "likes": [],
           "comments": [],
-          "_id": "6aebf463812a1235fe991e85",
-          "userId": "6aebf455812a1235fe991e50",
+          "_id": "6b33ff7e579af6eca1e7da7b",
+          "userId": "6b33ff70579af6eca1e7da46",
           "desc": "A photo",
-          "createdAt": "2026-11-05T03:13:39.943Z",
-          "updatedAt": "2026-11-05T03:13:39.943Z",
+          "createdAt": "2026-12-29T18:44:14.688Z",
+          "updatedAt": "2026-12-29T18:44:14.688Z",
           "__v": 0
         },
         {
           "likes": [],
           "comments": [],
-          "_id": "6aebf463812a1235fe991e83",
-          "userId": "6aebf455812a1235fe991e50",
+          "_id": "6b33ff7e579af6eca1e7da79",
+          "userId": "6b33ff70579af6eca1e7da46",
           "desc": "Hello from Alice",
-          "createdAt": "2026-11-05T03:13:39.623Z",
-          "updatedAt": "2026-11-05T03:13:39.623Z",
+          "createdAt": "2026-12-29T18:44:14.370Z",
+          "updatedAt": "2026-12-29T18:44:14.370Z",
           "__v": 0
         }
       ]
     }
   },
-  "durationMs": 20
+  "durationMs": 9
 }

@@ -25,18 +25,18 @@
     "body": {
       "status": "ok",
       "data": {
-        "id": "6aebf46e812a1235fe991eb2",
+        "id": "6b33ff89579af6eca1e7daa8",
         "name": "Bob's script",
-        "lastFour": "2S5X",
+        "lastFour": "EQUH",
         "scopes": [
           "read",
           "write"
         ],
-        "createdAt": "2026-11-05T03:13:50.104Z",
+        "createdAt": "2026-12-29T18:44:25.114Z",
         "lastUsedAt": null,
         "key": "<redacted API key>"
       }
     }
   },
-  "durationMs": 11
+  "durationMs": 12
 }

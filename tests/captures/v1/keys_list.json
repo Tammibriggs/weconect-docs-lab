@@ -18,38 +18,38 @@
       "status": "ok",
       "data": [
         {
-          "id": "6aebf46e812a1235fe991eb4",
+          "id": "6b33ff89579af6eca1e7daaa",
           "name": "Poster",
-          "lastFour": "4Wt_",
+          "lastFour": "e4-u",
           "scopes": [
             "write"
           ],
-          "createdAt": "2026-11-05T03:13:50.415Z",
+          "createdAt": "2026-12-29T18:44:25.429Z",
           "lastUsedAt": null
         },
         {
-          "id": "6aebf46d812a1235fe991eb0",
+          "id": "6b33ff88579af6eca1e7daa6",
           "name": "Dashboard",
-          "lastFour": "4GR3",
+          "lastFour": "HWgd",
           "scopes": [
             "read"
           ],
-          "createdAt": "2026-11-05T03:13:49.787Z",
+          "createdAt": "2026-12-29T18:44:24.798Z",
           "lastUsedAt": null
         },
         {
-          "id": "6aebf46d812a1235fe991eae",
+          "id": "6b33ff88579af6eca1e7daa4",
           "name": "My bot",
-          "lastFour": "tVnH",
+          "lastFour": "vU0M",
           "scopes": [
             "read",
             "write"
           ],
-          "createdAt": "2026-11-05T03:13:49.465Z",
+          "createdAt": "2026-12-29T18:44:24.473Z",
           "lastUsedAt": null
         }
       ]
     }
   },
-  "durationMs": 22
+  "durationMs": 10
 }

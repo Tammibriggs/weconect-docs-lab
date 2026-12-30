@@ -3,7 +3,7 @@
   "group": "Delete an API key",
   "request": {
     "method": "DELETE",
-    "path": "/api/keys/6aebf46d812a1235fe991eae",
+    "path": "/api/keys/6b33ff88579af6eca1e7daa4",
     "headers": {}
   },
   "response": {

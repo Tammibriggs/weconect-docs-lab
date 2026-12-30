@@ -4,7 +4,7 @@
   "note": "carol never posts: an empty list",
   "request": {
     "method": "GET",
-    "path": "/api/posts/6aebf456812a1235fe991e54",
+    "path": "/api/posts/6b33ff71579af6eca1e7da4a",
     "headers": {
       "Authorization": "Bearer <redacted JWT>"
     }
@@ -19,5 +19,5 @@
       "data": []
     }
   },
-  "durationMs": 13
+  "durationMs": 23
 }

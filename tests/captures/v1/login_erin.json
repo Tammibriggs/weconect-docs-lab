@@ -25,14 +25,14 @@
         "followers": [],
         "followings": [],
         "isAdmin": false,
-        "_id": "6aebf487812a1235fe991f00",
+        "_id": "6b33ffa2579af6eca1e7daf6",
         "username": "erin",
-        "createdAt": "2026-11-05T03:14:15.115Z",
-        "updatedAt": "2026-11-05T03:14:15.115Z",
+        "createdAt": "2026-12-29T18:44:50.134Z",
+        "updatedAt": "2026-12-29T18:44:50.134Z",
         "__v": 0,
         "accessToken": "<redacted JWT>"
       }
     }
   },
-  "durationMs": 18
+  "durationMs": 8
 }

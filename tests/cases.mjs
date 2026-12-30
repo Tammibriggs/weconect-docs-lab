@@ -139,7 +139,7 @@ export const cases = [
     body: { userId: "{aliceId}", desc: LONG_TEXT }, expect: 200, note: "The model says max 500; is it enforced?" },
   { name: "post_create_preset_likes", group: "Create a post", method: "POST", path: "/api/posts", auth: "alice",
     body: { userId: "{aliceId}", desc: "Already liked", likes: ["{carolId}"] }, expect: 200,
-    note: "Can the client set fields it shouldn't, such as likes?" },
+    note: "Fixed in 1.0.1: likes in the body is ignored; it was saved before (finding 3)" },
   { name: "post_get", group: "Get a post", method: "GET", path: "/api/posts/{postA}/single", auth: "bob", expect: 200 },
   { name: "post_get_unknown", group: "Get a post", method: "GET", path: `/api/posts/${NO_SUCH_ID}/single`, auth: "bob", expect: 404,
     note: "Fixed 2026-11-20: was 200 with data: null (finding 12)" },

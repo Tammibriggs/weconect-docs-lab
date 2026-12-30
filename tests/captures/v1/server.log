@@ -1,16 +1,16 @@
 Backend server is running!
 Connected to MongoDB
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:24 +0000] "GET /api/nope HTTP/1.1" 404 147
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:24 +0000] "GET /api/nope HTTP/1.1" 404 147
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:25 +0000] "POST /api/auth/register HTTP/1.1" 200 15
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:25 +0000] "POST /api/auth/register HTTP/1.1" 200 15
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:26 +0000] "POST /api/auth/register HTTP/1.1" 200 15
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:26 +0000] "POST /api/auth/register HTTP/1.1" 409 181
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:26 +0000] "POST /api/auth/register HTTP/1.1" 401 47
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:27 +0000] "POST /api/auth/register HTTP/1.1" 401 47
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:27 +0000] "POST /api/auth/register HTTP/1.1" 401 54
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:27 +0000] "POST /api/auth/register HTTP/1.1" 401 82
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:28 +0000] "POST /api/auth/register HTTP/1.1" 401 54
+::1 - - [29/Dec/2026:18:43:59 +0000] "GET /api/nope HTTP/1.1" 404 147
+::1 - - [29/Dec/2026:18:43:59 +0000] "GET /api/nope HTTP/1.1" 404 147
+::1 - - [29/Dec/2026:18:44:00 +0000] "POST /api/auth/register HTTP/1.1" 200 15
+::1 - - [29/Dec/2026:18:44:00 +0000] "POST /api/auth/register HTTP/1.1" 200 15
+::1 - - [29/Dec/2026:18:44:01 +0000] "POST /api/auth/register HTTP/1.1" 200 15
+::1 - - [29/Dec/2026:18:44:01 +0000] "POST /api/auth/register HTTP/1.1" 409 181
+::1 - - [29/Dec/2026:18:44:01 +0000] "POST /api/auth/register HTTP/1.1" 401 47
+::1 - - [29/Dec/2026:18:44:02 +0000] "POST /api/auth/register HTTP/1.1" 401 47
+::1 - - [29/Dec/2026:18:44:02 +0000] "POST /api/auth/register HTTP/1.1" 401 54
+::1 - - [29/Dec/2026:18:44:02 +0000] "POST /api/auth/register HTTP/1.1" 401 82
+::1 - - [29/Dec/2026:18:44:02 +0000] "POST /api/auth/register HTTP/1.1" 401 54
 SyntaxError: Expected double-quoted property name in JSON at position 20 (line 1 column 21)
     at JSON.parse (<anonymous>)
     at parse (<repo>/api/node_modules/body-parser/lib/types/json.js:89:19)
@@ -20,144 +20,145 @@ SyntaxError: Expected double-quoted property name in JSON at position 20 (line 1
     at done (<repo>/api/node_modules/raw-body/index.js:220:7)
     at IncomingMessage.onEnd (<repo>/api/node_modules/raw-body/index.js:280:7)
     at IncomingMessage.emit (node:events:514:28)
-    at endReadableNT (node:internal/streams/readable:1757:12)
+    at endReadableNT (node:internal/streams/readable:1965:12)
     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:28 +0000] "POST /api/auth/register HTTP/1.1" 200 15
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:29 +0000] "POST /api/auth/login HTTP/1.1" 200 435
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:29 +0000] "POST /api/auth/login HTTP/1.1" 200 433
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:29 +0000] "POST /api/auth/login HTTP/1.1" 200 435
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:30 +0000] "POST /api/auth/login HTTP/1.1" 200 434
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:30 +0000] "POST /api/auth/login HTTP/1.1" 404 56
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:30 +0000] "POST /api/auth/login HTTP/1.1" 400 56
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:31 +0000] "POST /api/auth/login HTTP/1.1" 404 56
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:31 +0000] "GET /api/users HTTP/1.1" 200 208
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:31 +0000] "GET /api/users HTTP/1.1" 401 57
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:32 +0000] "GET /api/users HTTP/1.1" 401 46
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:32 +0000] "GET /api/users HTTP/1.1" 403 47
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:32 +0000] "GET /api/users HTTP/1.1" 403 70
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:32 +0000] "GET /api/users HTTP/1.1" 200 208
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:33 +0000] "GET /api/users HTTP/1.1" 401 46
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:33 +0000] "GET /api/users/followers HTTP/1.1" 403 47
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:33 +0000] "GET /api/users/6aebf455812a1235fe991e52/user HTTP/1.1" 200 206
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:34 +0000] "GET /api/users/000000000000000000000000/user HTTP/1.1" 404 45
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:34 +0000] "GET /api/users/abc/user HTTP/1.1" 500 252
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:34 +0000] "GET /api/users/abcdefghijkl/user HTTP/1.1" 404 45
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:35 +0000] "GET /api/users/search HTTP/1.1" 200 769
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:35 +0000] "GET /api/users/search?search=ali HTTP/1.1" 200 211
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:35 +0000] "GET /api/users/search?search=BOB HTTP/1.1" 200 209
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:36 +0000] "GET /api/users/search?search=zzz HTTP/1.1" 200 25
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:36 +0000] "PUT /api/users/follow HTTP/1.1" 200 50
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:36 +0000] "PUT /api/users/follow HTTP/1.1" 403 59
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:37 +0000] "PUT /api/users/follow HTTP/1.1" 400 55
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:37 +0000] "PUT /api/users/follow HTTP/1.1" 500 29
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:37 +0000] "PUT /api/users/follow HTTP/1.1" 500 252
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:38 +0000] "PUT /api/users/follow HTTP/1.1" 200 50
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:38 +0000] "PUT /api/users/follow HTTP/1.1" 200 50
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:38 +0000] "PUT /api/users/follow HTTP/1.1" 200 50
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:38 +0000] "GET /api/users/followers HTTP/1.1" 200 185
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:39 +0000] "GET /api/users/following HTTP/1.1" 200 86
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:39 +0000] "POST /api/posts HTTP/1.1" 200 230
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:39 +0000] "POST /api/posts HTTP/1.1" 200 290
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:40 +0000] "POST /api/posts HTTP/1.1" 200 228
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:40 +0000] "POST /api/posts HTTP/1.1" 403 50
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:40 +0000] "POST /api/posts HTTP/1.1" 403 64
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:41 +0000] "POST /api/posts HTTP/1.1" 403 102
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:41 +0000] "POST /api/posts HTTP/1.1" 200 814
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:41 +0000] "POST /api/posts HTTP/1.1" 200 253
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:42 +0000] "GET /api/posts/6aebf463812a1235fe991e83/single HTTP/1.1" 200 230
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:42 +0000] "GET /api/posts/000000000000000000000000/single HTTP/1.1" 200 27
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:42 +0000] "GET /api/posts/abc/single HTTP/1.1" 500 252
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:43 +0000] "GET /api/posts/6aebf455812a1235fe991e52 HTTP/1.1" 200 230
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:43 +0000] "GET /api/posts/6aebf455812a1235fe991e50 HTTP/1.1" 200 1523
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:43 +0000] "GET /api/posts/nobody HTTP/1.1" 200 25
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:44 +0000] "GET /api/posts/6aebf456812a1235fe991e54 HTTP/1.1" 200 25
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:44 +0000] "GET /api/posts/timeline/all HTTP/1.1" 200 1729
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:44 +0000] "GET /api/posts/timeline/all HTTP/1.1" 200 1523
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:45 +0000] "PUT /api/posts/6aebf463812a1235fe991e83/like HTTP/1.1" 200 15
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:45 +0000] "PUT /api/posts/6aebf463812a1235fe991e83/like HTTP/1.1" 200 15
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:45 +0000] "PUT /api/posts/6aebf464812a1235fe991e87/like HTTP/1.1" 200 15
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:45 +0000] "PUT /api/posts/000000000000000000000000/like HTTP/1.1" 500 29
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:46 +0000] "GET /api/posts/6aebf463812a1235fe991e83/single HTTP/1.1" 200 283
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:46 +0000] "GET /api/posts/6aebf464812a1235fe991e87/single HTTP/1.1" 200 254
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:46 +0000] "PUT /api/users/unfollow HTTP/1.1" 200 26
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:47 +0000] "PUT /api/users/unfollow HTTP/1.1" 403 28
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:47 +0000] "PUT /api/users/unfollow HTTP/1.1" 400 55
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:47 +0000] "DELETE /api/posts/6aebf463812a1235fe991e83 HTTP/1.1" 403 60
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:48 +0000] "DELETE /api/posts/6aebf463812a1235fe991e85 HTTP/1.1" 200 15
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:48 +0000] "DELETE /api/posts/6aebf463812a1235fe991e85 HTTP/1.1" 500 2
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:48 +0000] "DELETE /api/posts/abc HTTP/1.1" 500 225
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:49 +0000] "DELETE /api/posts/%7B%7BbobPostId%7D HTTP/1.1" 500 2
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:49 +0000] "POST /api/keys HTTP/1.1" 201 218
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:49 +0000] "POST /api/keys HTTP/1.1" 201 213
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:50 +0000] "POST /api/keys HTTP/1.1" 201 224
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:50 +0000] "POST /api/keys HTTP/1.1" 201 211
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:50 +0000] "POST /api/keys HTTP/1.1" 400 74
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:51 +0000] "POST /api/keys HTTP/1.1" 400 74
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:51 +0000] "POST /api/keys HTTP/1.1" 400 83
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:51 +0000] "POST /api/keys HTTP/1.1" 400 83
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:51 +0000] "POST /api/keys HTTP/1.1" 401 57
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:52 +0000] "POST /api/keys HTTP/1.1" 403 110
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:52 +0000] "GET /api/keys HTTP/1.1" 200 465
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:52 +0000] "GET /api/users HTTP/1.1" 200 261
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:53 +0000] "GET /api/users HTTP/1.1" 200 261
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:53 +0000] "GET /api/users/6aebf455812a1235fe991e52/user HTTP/1.1" 200 232
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:53 +0000] "GET /api/users/search?search=bob HTTP/1.1" 200 235
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:54 +0000] "GET /api/posts/6aebf455812a1235fe991e52 HTTP/1.1" 200 256
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:54 +0000] "GET /api/posts/timeline/all HTTP/1.1" 200 1308
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:54 +0000] "POST /api/posts HTTP/1.1" 200 236
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:55 +0000] "POST /api/posts HTTP/1.1" 403 74
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:55 +0000] "POST /api/posts HTTP/1.1" 403 64
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:55 +0000] "GET /api/users/search?search=bob HTTP/1.1" 403 73
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:56 +0000] "PUT /api/posts/6aebf472812a1235fe991ecb/like HTTP/1.1" 200 15
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:56 +0000] "PUT /api/posts/6aebf472812a1235fe991ecb/like HTTP/1.1" 403 74
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:56 +0000] "DELETE /api/posts/6aebf472812a1235fe991ecb HTTP/1.1" 403 74
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:57 +0000] "DELETE /api/posts/6aebf463812a1235fe991e83 HTTP/1.1" 403 60
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:57 +0000] "DELETE /api/posts/6aebf472812a1235fe991ecb HTTP/1.1" 200 15
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:57 +0000] "PUT /api/users/follow HTTP/1.1" 200 50
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:58 +0000] "PUT /api/users/follow HTTP/1.1" 403 74
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:58 +0000] "PUT /api/users/unfollow HTTP/1.1" 403 74
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:58 +0000] "PUT /api/users/unfollow HTTP/1.1" 200 26
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:59 +0000] "GET /api/users/followers HTTP/1.1" 403 110
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:59 +0000] "GET /api/users HTTP/1.1" 401 46
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:59 +0000] "GET /api/users HTTP/1.1" 401 46
-::ffff:127.0.0.1 - - [05/Nov/2026:03:13:59 +0000] "GET /api/users HTTP/1.1" 401 46
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:00 +0000] "DELETE /api/keys/6aebf46d812a1235fe991eb0 HTTP/1.1" 404 48
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:00 +0000] "DELETE /api/keys/000000000000000000000000 HTTP/1.1" 404 48
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:00 +0000] "DELETE /api/keys/abc HTTP/1.1" 404 48
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:01 +0000] "DELETE /api/keys/6aebf46d812a1235fe991eb0 HTTP/1.1" 200 15
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:01 +0000] "GET /api/users HTTP/1.1" 401 46
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:01 +0000] "GET /api/keys HTTP/1.1" 200 341
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:02 +0000] "GET /api/keys HTTP/1.1" 200 203
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:02 +0000] "GET /api/keys HTTP/1.1" 200 25
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:02 +0000] "GET /api/users/6aebf455812a1235fe991e52/user HTTP/1.1" 401 57
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:03 +0000] "GET /api/users/search?search=bob HTTP/1.1" 401 57
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:03 +0000] "PUT /api/users/follow HTTP/1.1" 401 57
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:03 +0000] "PUT /api/users/unfollow HTTP/1.1" 401 57
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:03 +0000] "POST /api/posts HTTP/1.1" 401 57
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:04 +0000] "GET /api/posts/6aebf455812a1235fe991e52 HTTP/1.1" 401 57
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:04 +0000] "DELETE /api/posts/6aebf463812a1235fe991e83 HTTP/1.1" 401 57
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:04 +0000] "GET /api/posts/timeline/all HTTP/1.1" 401 57
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:05 +0000] "PUT /api/posts/6aebf464812a1235fe991e87/like HTTP/1.1" 401 57
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:05 +0000] "GET /api/keys HTTP/1.1" 401 57
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:05 +0000] "DELETE /api/keys/6aebf46d812a1235fe991eae HTTP/1.1" 401 57
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:06 +0000] "GET /api/users HTTP/1.1" 403 73
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:06 +0000] "GET /api/users/6aebf455812a1235fe991e52/user HTTP/1.1" 403 73
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:06 +0000] "GET /api/posts/6aebf455812a1235fe991e52 HTTP/1.1" 403 73
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:07 +0000] "GET /api/posts/timeline/all HTTP/1.1" 403 73
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:07 +0000] "GET /api/keys HTTP/1.1" 403 110
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:07 +0000] "DELETE /api/keys/6aebf46d812a1235fe991eae HTTP/1.1" 403 110
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:07 +0000] "GET /api/users/6aebf455812a1235fe991e52/user HTTP/1.1" 403 70
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:08 +0000] "GET /api/users/search?search=bob HTTP/1.1" 403 70
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:08 +0000] "PUT /api/users/follow HTTP/1.1" 403 70
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:08 +0000] "PUT /api/users/unfollow HTTP/1.1" 403 70
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:09 +0000] "POST /api/posts HTTP/1.1" 403 70
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:09 +0000] "GET /api/posts/6aebf455812a1235fe991e52 HTTP/1.1" 403 70
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:09 +0000] "DELETE /api/posts/6aebf463812a1235fe991e83 HTTP/1.1" 403 70
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:10 +0000] "GET /api/posts/timeline/all HTTP/1.1" 403 70
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:10 +0000] "PUT /api/posts/6aebf464812a1235fe991e87/like HTTP/1.1" 403 70
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:10 +0000] "POST /api/keys HTTP/1.1" 403 70
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:11 +0000] "GET /api/keys HTTP/1.1" 403 70
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:11 +0000] "DELETE /api/keys/6aebf46d812a1235fe991eae HTTP/1.1" 403 70
+::1 - - [29/Dec/2026:18:44:03 +0000] "POST /api/auth/register HTTP/1.1" 200 15
+::1 - - [29/Dec/2026:18:44:03 +0000] "POST /api/auth/login HTTP/1.1" 200 435
+::1 - - [29/Dec/2026:18:44:04 +0000] "POST /api/auth/login HTTP/1.1" 200 433
+::1 - - [29/Dec/2026:18:44:04 +0000] "POST /api/auth/login HTTP/1.1" 200 435
+::1 - - [29/Dec/2026:18:44:04 +0000] "POST /api/auth/login HTTP/1.1" 200 434
+::1 - - [29/Dec/2026:18:44:05 +0000] "POST /api/auth/login HTTP/1.1" 404 56
+::1 - - [29/Dec/2026:18:44:05 +0000] "POST /api/auth/login HTTP/1.1" 400 56
+::1 - - [29/Dec/2026:18:44:05 +0000] "POST /api/auth/login HTTP/1.1" 404 56
+::1 - - [29/Dec/2026:18:44:06 +0000] "GET /api/users HTTP/1.1" 200 208
+::1 - - [29/Dec/2026:18:44:06 +0000] "GET /api/users HTTP/1.1" 401 57
+::1 - - [29/Dec/2026:18:44:06 +0000] "GET /api/users HTTP/1.1" 401 46
+::1 - - [29/Dec/2026:18:44:07 +0000] "GET /api/users HTTP/1.1" 403 47
+::1 - - [29/Dec/2026:18:44:07 +0000] "GET /api/users HTTP/1.1" 403 70
+::1 - - [29/Dec/2026:18:44:07 +0000] "GET /api/users HTTP/1.1" 200 208
+::1 - - [29/Dec/2026:18:44:08 +0000] "GET /api/users HTTP/1.1" 401 46
+::1 - - [29/Dec/2026:18:44:08 +0000] "GET /api/users/followers HTTP/1.1" 403 47
+::1 - - [29/Dec/2026:18:44:08 +0000] "GET /api/users/6b33ff70579af6eca1e7da48/user HTTP/1.1" 200 206
+::1 - - [29/Dec/2026:18:44:08 +0000] "GET /api/users/000000000000000000000000/user HTTP/1.1" 404 45
+::1 - - [29/Dec/2026:18:44:09 +0000] "GET /api/users/abc/user HTTP/1.1" 500 252
+::1 - - [29/Dec/2026:18:44:09 +0000] "GET /api/users/abcdefghijkl/user HTTP/1.1" 404 45
+::1 - - [29/Dec/2026:18:44:09 +0000] "GET /api/users/search HTTP/1.1" 200 769
+::1 - - [29/Dec/2026:18:44:10 +0000] "GET /api/users/search?search=ali HTTP/1.1" 200 211
+::1 - - [29/Dec/2026:18:44:10 +0000] "GET /api/users/search?search=BOB HTTP/1.1" 200 209
+::1 - - [29/Dec/2026:18:44:10 +0000] "GET /api/users/search?search=zzz HTTP/1.1" 200 25
+::1 - - [29/Dec/2026:18:44:11 +0000] "PUT /api/users/follow HTTP/1.1" 200 50
+::1 - - [29/Dec/2026:18:44:11 +0000] "PUT /api/users/follow HTTP/1.1" 403 59
+::1 - - [29/Dec/2026:18:44:11 +0000] "PUT /api/users/follow HTTP/1.1" 400 55
+::1 - - [29/Dec/2026:18:44:12 +0000] "PUT /api/users/follow HTTP/1.1" 500 29
+::1 - - [29/Dec/2026:18:44:12 +0000] "PUT /api/users/follow HTTP/1.1" 500 252
+::1 - - [29/Dec/2026:18:44:12 +0000] "PUT /api/users/follow HTTP/1.1" 200 50
+::1 - - [29/Dec/2026:18:44:13 +0000] "PUT /api/users/follow HTTP/1.1" 200 50
+::1 - - [29/Dec/2026:18:44:13 +0000] "PUT /api/users/follow HTTP/1.1" 200 50
+::1 - - [29/Dec/2026:18:44:13 +0000] "GET /api/users/followers HTTP/1.1" 200 185
+::1 - - [29/Dec/2026:18:44:14 +0000] "GET /api/users/following HTTP/1.1" 200 86
+::1 - - [29/Dec/2026:18:44:14 +0000] "POST /api/posts HTTP/1.1" 200 230
+::1 - - [29/Dec/2026:18:44:14 +0000] "POST /api/posts HTTP/1.1" 200 290
+::1 - - [29/Dec/2026:18:44:15 +0000] "POST /api/posts HTTP/1.1" 200 228
+::1 - - [29/Dec/2026:18:44:15 +0000] "POST /api/posts HTTP/1.1" 403 50
+::1 - - [29/Dec/2026:18:44:15 +0000] "POST /api/posts HTTP/1.1" 403 64
+::1 - - [29/Dec/2026:18:44:15 +0000] "POST /api/posts HTTP/1.1" 403 102
+::1 - - [29/Dec/2026:18:44:16 +0000] "POST /api/posts HTTP/1.1" 200 814
+::1 - - [29/Dec/2026:18:44:16 +0000] "POST /api/posts HTTP/1.1" 200 227
+::1 - - [29/Dec/2026:18:44:16 +0000] "GET /api/posts/6b33ff7e579af6eca1e7da79/single HTTP/1.1" 200 230
+::1 - - [29/Dec/2026:18:44:17 +0000] "GET /api/posts/000000000000000000000000/single HTTP/1.1" 404 45
+::1 - - [29/Dec/2026:18:44:17 +0000] "GET /api/posts/abc/single HTTP/1.1" 400 46
+::1 - - [29/Dec/2026:18:44:17 +0000] "GET /api/posts/abcdefghijkl/single HTTP/1.1" 400 46
+::1 - - [29/Dec/2026:18:44:18 +0000] "GET /api/posts/6b33ff70579af6eca1e7da48 HTTP/1.1" 200 230
+::1 - - [29/Dec/2026:18:44:18 +0000] "GET /api/posts/6b33ff70579af6eca1e7da46 HTTP/1.1" 200 1497
+::1 - - [29/Dec/2026:18:44:18 +0000] "GET /api/posts/nobody HTTP/1.1" 200 25
+::1 - - [29/Dec/2026:18:44:19 +0000] "GET /api/posts/6b33ff71579af6eca1e7da4a HTTP/1.1" 200 25
+::1 - - [29/Dec/2026:18:44:19 +0000] "GET /api/posts/timeline/all HTTP/1.1" 200 1703
+::1 - - [29/Dec/2026:18:44:19 +0000] "GET /api/posts/timeline/all HTTP/1.1" 200 1497
+::1 - - [29/Dec/2026:18:44:20 +0000] "PUT /api/posts/6b33ff7e579af6eca1e7da79/like HTTP/1.1" 200 15
+::1 - - [29/Dec/2026:18:44:20 +0000] "PUT /api/posts/6b33ff7e579af6eca1e7da79/like HTTP/1.1" 200 15
+::1 - - [29/Dec/2026:18:44:20 +0000] "PUT /api/posts/6b33ff7e579af6eca1e7da7d/like HTTP/1.1" 200 15
+::1 - - [29/Dec/2026:18:44:20 +0000] "PUT /api/posts/000000000000000000000000/like HTTP/1.1" 500 29
+::1 - - [29/Dec/2026:18:44:21 +0000] "GET /api/posts/6b33ff7e579af6eca1e7da79/single HTTP/1.1" 200 283
+::1 - - [29/Dec/2026:18:44:21 +0000] "GET /api/posts/6b33ff7e579af6eca1e7da7d/single HTTP/1.1" 200 254
+::1 - - [29/Dec/2026:18:44:21 +0000] "PUT /api/users/unfollow HTTP/1.1" 200 26
+::1 - - [29/Dec/2026:18:44:22 +0000] "PUT /api/users/unfollow HTTP/1.1" 403 28
+::1 - - [29/Dec/2026:18:44:22 +0000] "PUT /api/users/unfollow HTTP/1.1" 400 55
+::1 - - [29/Dec/2026:18:44:22 +0000] "DELETE /api/posts/6b33ff7e579af6eca1e7da79 HTTP/1.1" 403 60
+::1 - - [29/Dec/2026:18:44:23 +0000] "DELETE /api/posts/6b33ff7e579af6eca1e7da7b HTTP/1.1" 200 15
+::1 - - [29/Dec/2026:18:44:23 +0000] "DELETE /api/posts/6b33ff7e579af6eca1e7da7b HTTP/1.1" 500 2
+::1 - - [29/Dec/2026:18:44:23 +0000] "DELETE /api/posts/abc HTTP/1.1" 500 225
+::1 - - [29/Dec/2026:18:44:24 +0000] "DELETE /api/posts/%7B%7BbobPostId%7D HTTP/1.1" 500 2
+::1 - - [29/Dec/2026:18:44:24 +0000] "POST /api/keys HTTP/1.1" 201 218
+::1 - - [29/Dec/2026:18:44:24 +0000] "POST /api/keys HTTP/1.1" 201 213
+::1 - - [29/Dec/2026:18:44:25 +0000] "POST /api/keys HTTP/1.1" 201 224
+::1 - - [29/Dec/2026:18:44:25 +0000] "POST /api/keys HTTP/1.1" 201 211
+::1 - - [29/Dec/2026:18:44:25 +0000] "POST /api/keys HTTP/1.1" 400 74
+::1 - - [29/Dec/2026:18:44:26 +0000] "POST /api/keys HTTP/1.1" 400 74
+::1 - - [29/Dec/2026:18:44:26 +0000] "POST /api/keys HTTP/1.1" 400 83
+::1 - - [29/Dec/2026:18:44:26 +0000] "POST /api/keys HTTP/1.1" 400 83
+::1 - - [29/Dec/2026:18:44:26 +0000] "POST /api/keys HTTP/1.1" 401 57
+::1 - - [29/Dec/2026:18:44:27 +0000] "POST /api/keys HTTP/1.1" 403 110
+::1 - - [29/Dec/2026:18:44:27 +0000] "GET /api/keys HTTP/1.1" 200 465
+::1 - - [29/Dec/2026:18:44:27 +0000] "GET /api/users HTTP/1.1" 200 261
+::1 - - [29/Dec/2026:18:44:28 +0000] "GET /api/users HTTP/1.1" 200 261
+::1 - - [29/Dec/2026:18:44:28 +0000] "GET /api/users/6b33ff70579af6eca1e7da48/user HTTP/1.1" 200 232
+::1 - - [29/Dec/2026:18:44:28 +0000] "GET /api/users/search?search=bob HTTP/1.1" 200 235
+::1 - - [29/Dec/2026:18:44:29 +0000] "GET /api/posts/6b33ff70579af6eca1e7da48 HTTP/1.1" 200 256
+::1 - - [29/Dec/2026:18:44:29 +0000] "GET /api/posts/timeline/all HTTP/1.1" 200 1282
+::1 - - [29/Dec/2026:18:44:29 +0000] "POST /api/posts HTTP/1.1" 200 236
+::1 - - [29/Dec/2026:18:44:30 +0000] "POST /api/posts HTTP/1.1" 403 74
+::1 - - [29/Dec/2026:18:44:30 +0000] "POST /api/posts HTTP/1.1" 403 64
+::1 - - [29/Dec/2026:18:44:30 +0000] "GET /api/users/search?search=bob HTTP/1.1" 403 73
+::1 - - [29/Dec/2026:18:44:31 +0000] "PUT /api/posts/6b33ff8d579af6eca1e7dac1/like HTTP/1.1" 200 15
+::1 - - [29/Dec/2026:18:44:31 +0000] "PUT /api/posts/6b33ff8d579af6eca1e7dac1/like HTTP/1.1" 403 74
+::1 - - [29/Dec/2026:18:44:31 +0000] "DELETE /api/posts/6b33ff8d579af6eca1e7dac1 HTTP/1.1" 403 74
+::1 - - [29/Dec/2026:18:44:32 +0000] "DELETE /api/posts/6b33ff7e579af6eca1e7da79 HTTP/1.1" 403 60
+::1 - - [29/Dec/2026:18:44:32 +0000] "DELETE /api/posts/6b33ff8d579af6eca1e7dac1 HTTP/1.1" 200 15
+::1 - - [29/Dec/2026:18:44:32 +0000] "PUT /api/users/follow HTTP/1.1" 200 50
+::1 - - [29/Dec/2026:18:44:33 +0000] "PUT /api/users/follow HTTP/1.1" 403 74
+::1 - - [29/Dec/2026:18:44:33 +0000] "PUT /api/users/unfollow HTTP/1.1" 403 74
+::1 - - [29/Dec/2026:18:44:33 +0000] "PUT /api/users/unfollow HTTP/1.1" 200 26
+::1 - - [29/Dec/2026:18:44:33 +0000] "GET /api/users/followers HTTP/1.1" 403 110
+::1 - - [29/Dec/2026:18:44:34 +0000] "GET /api/users HTTP/1.1" 401 46
+::1 - - [29/Dec/2026:18:44:34 +0000] "GET /api/users HTTP/1.1" 401 46
+::1 - - [29/Dec/2026:18:44:34 +0000] "GET /api/users HTTP/1.1" 401 46
+::1 - - [29/Dec/2026:18:44:35 +0000] "DELETE /api/keys/6b33ff88579af6eca1e7daa6 HTTP/1.1" 404 48
+::1 - - [29/Dec/2026:18:44:35 +0000] "DELETE /api/keys/000000000000000000000000 HTTP/1.1" 404 48
+::1 - - [29/Dec/2026:18:44:35 +0000] "DELETE /api/keys/abc HTTP/1.1" 404 48
+::1 - - [29/Dec/2026:18:44:36 +0000] "DELETE /api/keys/6b33ff88579af6eca1e7daa6 HTTP/1.1" 200 15
+::1 - - [29/Dec/2026:18:44:36 +0000] "GET /api/users HTTP/1.1" 401 46
+::1 - - [29/Dec/2026:18:44:36 +0000] "GET /api/keys HTTP/1.1" 200 341
+::1 - - [29/Dec/2026:18:44:37 +0000] "GET /api/keys HTTP/1.1" 200 203
+::1 - - [29/Dec/2026:18:44:37 +0000] "GET /api/keys HTTP/1.1" 200 25
+::1 - - [29/Dec/2026:18:44:37 +0000] "GET /api/users/6b33ff70579af6eca1e7da48/user HTTP/1.1" 401 57
+::1 - - [29/Dec/2026:18:44:37 +0000] "GET /api/users/search?search=bob HTTP/1.1" 401 57
+::1 - - [29/Dec/2026:18:44:38 +0000] "PUT /api/users/follow HTTP/1.1" 401 57
+::1 - - [29/Dec/2026:18:44:38 +0000] "PUT /api/users/unfollow HTTP/1.1" 401 57
+::1 - - [29/Dec/2026:18:44:38 +0000] "POST /api/posts HTTP/1.1" 401 57
+::1 - - [29/Dec/2026:18:44:39 +0000] "GET /api/posts/6b33ff70579af6eca1e7da48 HTTP/1.1" 401 57
+::1 - - [29/Dec/2026:18:44:39 +0000] "DELETE /api/posts/6b33ff7e579af6eca1e7da79 HTTP/1.1" 401 57
+::1 - - [29/Dec/2026:18:44:39 +0000] "GET /api/posts/timeline/all HTTP/1.1" 401 57
+::1 - - [29/Dec/2026:18:44:40 +0000] "PUT /api/posts/6b33ff7e579af6eca1e7da7d/like HTTP/1.1" 401 57
+::1 - - [29/Dec/2026:18:44:40 +0000] "GET /api/keys HTTP/1.1" 401 57
+::1 - - [29/Dec/2026:18:44:40 +0000] "DELETE /api/keys/6b33ff88579af6eca1e7daa4 HTTP/1.1" 401 57
+::1 - - [29/Dec/2026:18:44:41 +0000] "GET /api/users HTTP/1.1" 403 73
+::1 - - [29/Dec/2026:18:44:41 +0000] "GET /api/users/6b33ff70579af6eca1e7da48/user HTTP/1.1" 403 73
+::1 - - [29/Dec/2026:18:44:41 +0000] "GET /api/posts/6b33ff70579af6eca1e7da48 HTTP/1.1" 403 73
+::1 - - [29/Dec/2026:18:44:41 +0000] "GET /api/posts/timeline/all HTTP/1.1" 403 73
+::1 - - [29/Dec/2026:18:44:42 +0000] "GET /api/keys HTTP/1.1" 403 110
+::1 - - [29/Dec/2026:18:44:42 +0000] "DELETE /api/keys/6b33ff88579af6eca1e7daa4 HTTP/1.1" 403 110
+::1 - - [29/Dec/2026:18:44:42 +0000] "GET /api/users/6b33ff70579af6eca1e7da48/user HTTP/1.1" 403 70
+::1 - - [29/Dec/2026:18:44:43 +0000] "GET /api/users/search?search=bob HTTP/1.1" 403 70
+::1 - - [29/Dec/2026:18:44:43 +0000] "PUT /api/users/follow HTTP/1.1" 403 70
+::1 - - [29/Dec/2026:18:44:43 +0000] "PUT /api/users/unfollow HTTP/1.1" 403 70
+::1 - - [29/Dec/2026:18:44:44 +0000] "POST /api/posts HTTP/1.1" 403 70
+::1 - - [29/Dec/2026:18:44:44 +0000] "GET /api/posts/6b33ff70579af6eca1e7da48 HTTP/1.1" 403 70
+::1 - - [29/Dec/2026:18:44:44 +0000] "DELETE /api/posts/6b33ff7e579af6eca1e7da79 HTTP/1.1" 403 70
+::1 - - [29/Dec/2026:18:44:45 +0000] "GET /api/posts/timeline/all HTTP/1.1" 403 70
+::1 - - [29/Dec/2026:18:44:45 +0000] "PUT /api/posts/6b33ff7e579af6eca1e7da7d/like HTTP/1.1" 403 70
+::1 - - [29/Dec/2026:18:44:45 +0000] "POST /api/keys HTTP/1.1" 403 70
+::1 - - [29/Dec/2026:18:44:45 +0000] "GET /api/keys HTTP/1.1" 403 70
+::1 - - [29/Dec/2026:18:44:46 +0000] "DELETE /api/keys/6b33ff88579af6eca1e7daa4 HTTP/1.1" 403 70
 SyntaxError: Expected ',' or '}' after property value in JSON at position 21 (line 1 column 22)
     at JSON.parse (<anonymous>)
     at parse (<repo>/api/node_modules/body-parser/lib/types/json.js:89:19)
@@ -167,7 +168,7 @@ SyntaxError: Expected ',' or '}' after property value in JSON at position 21 (li
     at done (<repo>/api/node_modules/raw-body/index.js:220:7)
     at IncomingMessage.onEnd (<repo>/api/node_modules/raw-body/index.js:280:7)
     at IncomingMessage.emit (node:events:514:28)
-    at endReadableNT (node:internal/streams/readable:1757:12)
+    at endReadableNT (node:internal/streams/readable:1965:12)
     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
 SyntaxError: Unexpected token 'r', ..."scopes": [read]}" is not valid JSON
     at JSON.parse (<anonymous>)
@@ -178,7 +179,7 @@ SyntaxError: Unexpected token 'r', ..."scopes": [read]}" is not valid JSON
     at done (<repo>/api/node_modules/raw-body/index.js:220:7)
     at IncomingMessage.onEnd (<repo>/api/node_modules/raw-body/index.js:280:7)
     at IncomingMessage.emit (node:events:514:28)
-    at endReadableNT (node:internal/streams/readable:1757:12)
+    at endReadableNT (node:internal/streams/readable:1965:12)
     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
 SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
     at JSON.parse (<anonymous>)
@@ -189,7 +190,7 @@ SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 
     at done (<repo>/api/node_modules/raw-body/index.js:220:7)
     at IncomingMessage.onEnd (<repo>/api/node_modules/raw-body/index.js:280:7)
     at IncomingMessage.emit (node:events:514:28)
-    at endReadableNT (node:internal/streams/readable:1757:12)
+    at endReadableNT (node:internal/streams/readable:1965:12)
     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
 SyntaxError: Expected ',' or '}' after property value in JSON at position 16 (line 1 column 17)
     at JSON.parse (<anonymous>)
@@ -200,7 +201,7 @@ SyntaxError: Expected ',' or '}' after property value in JSON at position 16 (li
     at done (<repo>/api/node_modules/raw-body/index.js:220:7)
     at IncomingMessage.onEnd (<repo>/api/node_modules/raw-body/index.js:280:7)
     at IncomingMessage.emit (node:events:514:28)
-    at endReadableNT (node:internal/streams/readable:1757:12)
+    at endReadableNT (node:internal/streams/readable:1965:12)
     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
 SyntaxError: Unexpected number in JSON at position 29 (line 1 column 30)
     at JSON.parse (<anonymous>)
@@ -211,7 +212,7 @@ SyntaxError: Unexpected number in JSON at position 29 (line 1 column 30)
     at done (<repo>/api/node_modules/raw-body/index.js:220:7)
     at IncomingMessage.onEnd (<repo>/api/node_modules/raw-body/index.js:280:7)
     at IncomingMessage.emit (node:events:514:28)
-    at endReadableNT (node:internal/streams/readable:1757:12)
+    at endReadableNT (node:internal/streams/readable:1965:12)
     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
 SyntaxError: Expected double-quoted property name in JSON at position 17 (line 1 column 18)
     at JSON.parse (<anonymous>)
@@ -222,63 +223,63 @@ SyntaxError: Expected double-quoted property name in JSON at position 17 (line 1
     at done (<repo>/api/node_modules/raw-body/index.js:220:7)
     at IncomingMessage.onEnd (<repo>/api/node_modules/raw-body/index.js:280:7)
     at IncomingMessage.emit (node:events:514:28)
-    at endReadableNT (node:internal/streams/readable:1757:12)
+    at endReadableNT (node:internal/streams/readable:1965:12)
     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:13 +0000] "GET /api/users/search?search=a.i HTTP/1.1" 200 25
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:13 +0000] "GET /api/users/search?search=( HTTP/1.1" 200 25
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:14 +0000] "POST /api/auth/register HTTP/1.1" 200 15
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:14 +0000] "POST /api/auth/login HTTP/1.1" 200 434
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:14 +0000] "POST /api/posts HTTP/1.1" 200 242
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:15 +0000] "POST /api/auth/register HTTP/1.1" 200 15
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:15 +0000] "POST /api/auth/login HTTP/1.1" 200 434
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:15 +0000] "POST /api/auth/register HTTP/1.1" 401 47
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:16 +0000] "POST /api/auth/register HTTP/1.1" 401 47
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:16 +0000] "POST /api/auth/register HTTP/1.1" 200 15
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:16 +0000] "POST /api/auth/register HTTP/1.1" 200 15
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:16 +0000] "POST /api/posts HTTP/1.1" 200 214
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:17 +0000] "POST /api/auth/register HTTP/1.1" 200 15
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:17 +0000] "POST /api/auth/login HTTP/1.1" 404 56
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:17 +0000] "POST /api/auth/register HTTP/1.1" 401 47
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:18 +0000] "DELETE /api/auth/login HTTP/1.1" 404 156
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:18 +0000] "GET /api/users/followers HTTP/1.1" 200 25
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:18 +0000] "GET /api/users/following HTTP/1.1" 200 25
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:19 +0000] "GET /api/posts/timeline/all HTTP/1.1" 200 25
+::1 - - [29/Dec/2026:18:44:48 +0000] "GET /api/users/search?search=a.i HTTP/1.1" 200 25
+::1 - - [29/Dec/2026:18:44:48 +0000] "GET /api/users/search?search=( HTTP/1.1" 200 25
+::1 - - [29/Dec/2026:18:44:48 +0000] "POST /api/auth/register HTTP/1.1" 200 15
+::1 - - [29/Dec/2026:18:44:49 +0000] "POST /api/auth/login HTTP/1.1" 200 434
+::1 - - [29/Dec/2026:18:44:49 +0000] "POST /api/posts HTTP/1.1" 200 242
+::1 - - [29/Dec/2026:18:44:50 +0000] "POST /api/auth/register HTTP/1.1" 200 15
+::1 - - [29/Dec/2026:18:44:50 +0000] "POST /api/auth/login HTTP/1.1" 200 434
+::1 - - [29/Dec/2026:18:44:50 +0000] "POST /api/auth/register HTTP/1.1" 401 47
+::1 - - [29/Dec/2026:18:44:51 +0000] "POST /api/auth/register HTTP/1.1" 401 47
+::1 - - [29/Dec/2026:18:44:51 +0000] "POST /api/auth/register HTTP/1.1" 200 15
+::1 - - [29/Dec/2026:18:44:51 +0000] "POST /api/auth/register HTTP/1.1" 200 15
+::1 - - [29/Dec/2026:18:44:51 +0000] "POST /api/posts HTTP/1.1" 200 214
+::1 - - [29/Dec/2026:18:44:52 +0000] "POST /api/auth/register HTTP/1.1" 200 15
+::1 - - [29/Dec/2026:18:44:52 +0000] "POST /api/auth/login HTTP/1.1" 404 56
+::1 - - [29/Dec/2026:18:44:52 +0000] "POST /api/auth/register HTTP/1.1" 401 47
+::1 - - [29/Dec/2026:18:44:53 +0000] "DELETE /api/auth/login HTTP/1.1" 404 156
+::1 - - [29/Dec/2026:18:44:53 +0000] "GET /api/users/followers HTTP/1.1" 200 25
+::1 - - [29/Dec/2026:18:44:53 +0000] "GET /api/users/following HTTP/1.1" 200 25
+::1 - - [29/Dec/2026:18:44:54 +0000] "GET /api/posts/timeline/all HTTP/1.1" 200 25
 { url: 'https://example.com/erin.jpg', filename: 'erin.jpg' } {
   url: 'https://example.com/erin-cover.jpg',
   filename: 'erin-cover.jpg'
 }
-(node:79357) DeprecationWarning: Mongoose: `findOneAndUpdate()` and `findOneAndDelete()` without the `useFindAndModify` option set to false are deprecated. See: https://mongoosejs.com/docs/5.x/docs/deprecations.html#findandmodify
+(node:60577) DeprecationWarning: Mongoose: `findOneAndUpdate()` and `findOneAndDelete()` without the `useFindAndModify` option set to false are deprecated. See: https://mongoosejs.com/docs/5.x/docs/deprecations.html#findandmodify
 (Use `node --trace-deprecation ...` to show where the warning was created)
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:19 +0000] "PUT /api/users HTTP/1.1" 200 15
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:19 +0000] "GET /api/users HTTP/1.1" 200 359
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:20 +0000] "GET /api/users/6aebf487812a1235fe991f00/user HTTP/1.1" 200 359
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:20 +0000] "GET /api/users/search?search=erin HTTP/1.1" 200 400
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:20 +0000] "POST /api/auth/login HTTP/1.1" 200 586
+::1 - - [29/Dec/2026:18:44:54 +0000] "PUT /api/users HTTP/1.1" 200 15
+::1 - - [29/Dec/2026:18:44:54 +0000] "GET /api/users HTTP/1.1" 200 359
+::1 - - [29/Dec/2026:18:44:55 +0000] "GET /api/users/6b33ffa2579af6eca1e7daf6/user HTTP/1.1" 200 359
+::1 - - [29/Dec/2026:18:44:55 +0000] "GET /api/users/search?search=erin HTTP/1.1" 200 400
+::1 - - [29/Dec/2026:18:44:55 +0000] "POST /api/auth/login HTTP/1.1" 200 586
 undefined undefined
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:21 +0000] "PUT /api/users HTTP/1.1" 200 15
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:21 +0000] "GET /api/users HTTP/1.1" 200 404
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:21 +0000] "PUT /api/users/unfollow HTTP/1.1" 500 29
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:22 +0000] "PUT /api/users/unfollow HTTP/1.1" 500 252
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:22 +0000] "PUT /api/posts/abc/like HTTP/1.1" 500 252
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:22 +0000] "GET /api/posts/000000000000000000000000 HTTP/1.1" 200 25
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:22 +0000] "GET /api/users HTTP/1.1" 200 261
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:23 +0000] "PUT /api/posts/6aebf463812a1235fe991e83/like HTTP/1.1" 500 15
-node:_http_outgoing:684
+::1 - - [29/Dec/2026:18:44:56 +0000] "PUT /api/users HTTP/1.1" 200 15
+::1 - - [29/Dec/2026:18:44:56 +0000] "GET /api/users HTTP/1.1" 200 404
+::1 - - [29/Dec/2026:18:44:56 +0000] "PUT /api/users/unfollow HTTP/1.1" 500 29
+::1 - - [29/Dec/2026:18:44:56 +0000] "PUT /api/users/unfollow HTTP/1.1" 500 252
+::1 - - [29/Dec/2026:18:44:57 +0000] "PUT /api/posts/abc/like HTTP/1.1" 500 252
+::1 - - [29/Dec/2026:18:44:57 +0000] "GET /api/posts/000000000000000000000000 HTTP/1.1" 200 25
+::1 - - [29/Dec/2026:18:44:57 +0000] "GET /api/users HTTP/1.1" 200 261
+::1 - - [29/Dec/2026:18:44:58 +0000] "PUT /api/posts/6b33ff7e579af6eca1e7da79/like HTTP/1.1" 500 15
+node:_http_outgoing:808
     throw new ERR_HTTP_HEADERS_SENT('set');
           ^
 
 Error [ERR_HTTP_HEADERS_SENT]: Cannot set headers after they are sent to the client
-    at ServerResponse.setHeader (node:_http_outgoing:684:11)
+    at ServerResponse.setHeader (node:_http_outgoing:808:11)
     at ServerResponse.header (<repo>/api/node_modules/express/lib/response.js:794:10)
     at ServerResponse.send (<repo>/api/node_modules/express/lib/response.js:174:12)
     at ServerResponse.json (<repo>/api/node_modules/express/lib/response.js:278:15)
-    at <repo>/api/routes/posts.js:72:21
+    at <repo>/api/routes/posts.js:75:21
     at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
   code: 'ERR_HTTP_HEADERS_SENT'
 }
 
-Node.js v24.20.0
+Node.js v24.24.0
 Backend server is running!
 Connected to MongoDB
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:24 +0000] "GET /api/nope HTTP/1.1" 404 147
-::ffff:127.0.0.1 - - [05/Nov/2026:03:14:24 +0000] "GET /api/posts/6aebf463812a1235fe991e83/single HTTP/1.1" 200 256
+::1 - - [29/Dec/2026:18:44:59 +0000] "GET /api/nope HTTP/1.1" 404 147
+::1 - - [29/Dec/2026:18:44:59 +0000] "GET /api/posts/6b33ff7e579af6eca1e7da79/single HTTP/1.1" 200 256

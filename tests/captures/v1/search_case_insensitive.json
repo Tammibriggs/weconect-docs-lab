@@ -20,14 +20,14 @@
           "followers": [],
           "followings": [],
           "isAdmin": false,
-          "_id": "6aebf455812a1235fe991e52",
+          "_id": "6b33ff70579af6eca1e7da48",
           "username": "bob",
-          "createdAt": "2026-11-05T03:13:25.894Z",
-          "updatedAt": "2026-11-05T03:13:25.894Z",
+          "createdAt": "2026-12-29T18:44:00.729Z",
+          "updatedAt": "2026-12-29T18:44:00.729Z",
           "__v": 0
         }
       ]
     }
   },
-  "durationMs": 11
+  "durationMs": 33
 }

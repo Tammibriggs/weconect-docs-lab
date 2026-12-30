@@ -16,7 +16,10 @@ router.post("/", verifyTokenOrApiKey("write"), async (req, res) => {
   if(req.user.id !== req.body.userId) {
     return res.status(403).json({status: 'error', message: 'you can only post to your account'})
   }
-  const newPost = new Post(req.body);
+  // Store only the fields a client may set. Storing the whole body let a
+  // client set likes, comments, timestamps or the post's ID (finding 3).
+  const { userId, desc, img } = req.body;
+  const newPost = new Post({ userId, desc, img });
   try {
     const savedPost = await newPost.save();
     res.status(200).json({status: 'ok', data: savedPost});

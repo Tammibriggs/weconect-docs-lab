@@ -4,6 +4,12 @@ Changes to the weConect API, newest first. The format follows [Keep a Changelog]
 
 Versions before 1.0.0 weren't published. Semantic versioning reserves `0.x` versions for development before a first release, when anything can change. Until 2026-10-30, they had the numbers 1.0.0, 1.1.0, and 1.1.1, so older commits and `PROCESS.md` entries use those numbers.
 
+## [1.0.1] - 2026-12-29
+
+### Security
+
+- **Create a post stores only `userId`, `desc`, and `img`.** It stored every field in the request body, so a client could set fields such as `likes` or `createdAt`, and make a new post look liked by other users, or date it in the past or future. It now ignores other fields.
+
 ## Fix to an undocumented endpoint - 2026-11-20
 
 The public API is unchanged at 1.0.0.
