@@ -25,14 +25,14 @@
         "followers": [],
         "followings": [],
         "isAdmin": false,
-        "_id": "6aebf486812a1235fe991efb",
+        "_id": "6b33ffa0579af6eca1e7daf1",
         "username": "zoë",
-        "createdAt": "2026-11-05T03:14:14.163Z",
-        "updatedAt": "2026-11-05T03:14:14.163Z",
+        "createdAt": "2026-12-29T18:44:48.981Z",
+        "updatedAt": "2026-12-29T18:44:48.981Z",
         "__v": 0,
         "accessToken": "<redacted JWT>"
       }
     }
   },
-  "durationMs": 13
+  "durationMs": 12
 }

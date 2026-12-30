@@ -20,17 +20,17 @@
         {
           "followers": [],
           "followings": [
-            "6aebf455812a1235fe991e50"
+            "6b33ff70579af6eca1e7da46"
           ],
           "isAdmin": false,
-          "_id": "6aebf455812a1235fe991e52",
+          "_id": "6b33ff70579af6eca1e7da48",
           "username": "bob",
-          "createdAt": "2026-11-05T03:13:25.894Z",
-          "updatedAt": "2026-11-05T03:13:46.934Z",
+          "createdAt": "2026-12-29T18:44:00.729Z",
+          "updatedAt": "2026-12-29T18:44:21.953Z",
           "__v": 0
         }
       ]
     }
   },
-  "durationMs": 31
+  "durationMs": 17
 }

@@ -4,7 +4,7 @@
   "note": "The key isn't deleted",
   "request": {
     "method": "DELETE",
-    "path": "/api/keys/6aebf46d812a1235fe991eae",
+    "path": "/api/keys/6b33ff88579af6eca1e7daa4",
     "headers": {
       "Authorization": "Bearer <redacted API key>"
     }
@@ -19,5 +19,5 @@
       "message": "API keys can't be used with this endpoint. Use an access token from logging in."
     }
   },
-  "durationMs": 6
+  "durationMs": 9
 }

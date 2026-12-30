@@ -23,17 +23,17 @@
     "body": {
       "status": "ok",
       "data": {
-        "id": "6aebf46e812a1235fe991eb4",
+        "id": "6b33ff89579af6eca1e7daaa",
         "name": "Poster",
-        "lastFour": "4Wt_",
+        "lastFour": "e4-u",
         "scopes": [
           "write"
         ],
-        "createdAt": "2026-11-05T03:13:50.415Z",
+        "createdAt": "2026-12-29T18:44:25.429Z",
         "lastUsedAt": null,
         "key": "<redacted API key>"
       }
     }
   },
-  "durationMs": 8
+  "durationMs": 10
 }

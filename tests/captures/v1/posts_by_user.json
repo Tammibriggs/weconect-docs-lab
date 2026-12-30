@@ -3,7 +3,7 @@
   "group": "List a user's posts",
   "request": {
     "method": "GET",
-    "path": "/api/posts/6aebf455812a1235fe991e52",
+    "path": "/api/posts/6b33ff70579af6eca1e7da48",
     "headers": {
       "Authorization": "Bearer <redacted JWT>"
     }
@@ -19,15 +19,15 @@
         {
           "likes": [],
           "comments": [],
-          "_id": "6aebf464812a1235fe991e87",
-          "userId": "6aebf455812a1235fe991e52",
+          "_id": "6b33ff7e579af6eca1e7da7d",
+          "userId": "6b33ff70579af6eca1e7da48",
           "desc": "Hello from Bob",
-          "createdAt": "2026-11-05T03:13:40.257Z",
-          "updatedAt": "2026-11-05T03:13:40.257Z",
+          "createdAt": "2026-12-29T18:44:15.000Z",
+          "updatedAt": "2026-12-29T18:44:15.000Z",
           "__v": 0
         }
       ]
     }
   },
-  "durationMs": 16
+  "durationMs": 14
 }

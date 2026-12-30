@@ -3,7 +3,7 @@
   "group": "Get a user",
   "request": {
     "method": "GET",
-    "path": "/api/users/6aebf455812a1235fe991e52/user",
+    "path": "/api/users/6b33ff70579af6eca1e7da48/user",
     "headers": {
       "Authorization": "Bearer <redacted API key>"
     }
@@ -18,5 +18,5 @@
       "message": "This API key doesn't have the 'read' scope"
     }
   },
-  "durationMs": 15
+  "durationMs": 6
 }

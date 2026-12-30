@@ -20,7 +20,7 @@ Since 2026-10-30, each step after the launch adds one thing to the published doc
 | 6. Style guide and Vale | Prose linting on every pull request | Started 2026-12-03: the plan, a Vale baseline of 180 alerts with the unchanged Google package, the 43 existing writing rules collected, a reading list for the 14 decisions, and 12 of the rules sorted between the style guide and `CLAUDE.md`. On 2026-12-04, all 14 decisions made, and `STYLE_GUIDE.md` drafted by Claude Code, reviewed and approved by me, with `CLAUDE.md` pointing to it, and Vale set up to check part of it: 185 alerts, 64 of them errors (`npm run lint:prose`). The docs fixed: `npm run lint:prose` passes, with 16 suggestions left. The CI job added to `.github/workflows/spec.yml` and tested locally. Merged 2026-12-05 (pull request #12), with all four checks passing; the ruleset now requires Lint the prose. The post was drafted on 2026-12-05 and is published |
 | 7. AI readers | A fixed set of developer tasks that AI agents do from the docs, scored before and after fixes such as `llms.txt` and Markdown versions of pages | Not started |
 | 8. Docs updates with AI | Find the docs each pull request affects and draft the updates with AI, trying different tools and approaches, AutoDoc among them. I review every draft. Tried first on deliberate API changes on a branch, then on every change to the API in steps 9, 11 and 12 | Not started |
-| 9. Sandbox | Deploy the API (Render, MongoDB Atlas) with sample data; turn "Send API Request" back on; move the quickstart to the sandbox. First: password hashing, the `likes` fix (1.0.1), `NODE_ENV=production`, security updates to dependencies | Not started |
+| 9. Sandbox | Deploy the API (Render, MongoDB Atlas) with sample data; turn "Send API Request" back on; move the quickstart to the sandbox. First: password hashing, `NODE_ENV=production`, security updates to dependencies. The `likes` fix shipped in 1.0.1 on 2026-12-29 | Not started |
 | 10. Tutorial | For example, a command-line feed reader | Not started |
 | 11. Version 1.1.0 | Opt-in pagination and an `after` filter on the timeline and a user's posts; deprecating like; "Added in 1.1" and "Deprecated in 1.1" notes | Not started |
 | 12. Version 2.0.0 | Findings 8, 27 and 28, the timeline in date order, a default page size, removing like from the public API and making Get a single post public, upgrading Express and Mongoose; versioned docs, a migration guide, deprecating v1, `oasdiff` | Not started |
@@ -35,7 +35,7 @@ Since 2026-10-30, each step after the launch adds one thing to the published doc
 | 189 test cases; 188 returned the predicted status, 1 confirmed a crash | `tests/captures/v1/report.md` |
 | 170 captured responses match the spec; 3 deliberately broken captures were rejected | `npm run test:validate`; entry of 2026-10-22 |
 | 58 of 58 documented responses and 221 of 221 documented fields appear in a capture (before the coverage cases: 39 of 55 responses; 42 fields missing) | `npm run test:coverage` |
-| 29 findings, 5 of them fixed: 3 in 0.2, 1 in 0.2.1, 1 on 2026-11-20 in an undocumented endpoint | `TESTING.md` |
+| 29 findings, 6 of them fixed: 3 in 0.2, 1 in 0.2.1, 1 on 2026-11-20 in an undocumented endpoint, 1 in 1.0.1 | `TESTING.md` |
 | 17 pages on the docs site: the overview, the quickstart, 2 guides, 3 tag pages, and 10 endpoint pages | `cd docs && npm run build` |
 | Docs test: 30 of 30 steps pass on 3 pages, 13 of them from the pages' code blocks and 17 hidden steps that start the API, read the key and check the output (`npm run test:docs`, 2026-12-08). The quickstart's steps caught 2 deliberate breaks and missed 1, which led to the `${NAME}` rule; the guides' caught 3 of 3 | `npm run test:docs` (called `test:quickstart` until 2026-11-22); entries of 2026-11-20, "The quickstart page", 2026-11-22, "The two how-to guides", and 2026-11-23, "The guides in steps" |
 | 0 of 170 real responses have a field the spec doesn't list | `npm run test:validate`, which checks this since 2026-11-01. Before that, a one-off scan in scratch; entry of 2026-10-30, "What `test:validate` and `test:coverage` each catch" |
@@ -2039,3 +2039,26 @@ The first build failed: the generated pages were deleted about 35 seconds into w
 **Who did what**
 - **Me:** noticed the section, asked why it was there, and decided to remove it.
 - **Claude Code:** traced it to the plugin, found the duplicate id, made the change, and built and checked the site.
+
+### 2026-12-29: Create a post stores only `userId`, `desc` and `img` (1.0.1)
+
+I asked for finding 3 to be fixed. It's the patch planned on 2026-10-28: the reference never said that other fields are stored, so ignoring them breaks nothing it promises.
+
+**What changed**
+- `api/routes/posts.js`: create a post builds the post from `userId`, `desc` and `img`, instead of the whole body.
+- The spec, now 1.0.1, says other fields are ignored, as register's description does. `CHANGELOG.md` has a 1.0.1 entry under Security, and `TESTING.md` marks finding 3 fixed. The 3 new lines moved two of `TESTING.md`'s links into `posts.js`; a third, to list a user's posts, had been out of date since 2026-11-20. All three now point to the right lines.
+
+**Result,** run on the Dreamshift server with Node 24.24.0:
+
+| Check | Result |
+|---|---|
+| `npm run test:capture`, before the fix and after | 189 cases, all as expected, 1 restart (the unlike crash), both times |
+| Refreshed captures, compared with the old ones after mapping IDs, timestamps and key endings (a script) | 5 changed for the fix: `post_create_preset_likes` now has no likes, and so does that post in `timeline`, `key_timeline`, `timeline_self_follow` and `posts_by_user_with_image`. 9 differ only in stack traces: Node 24.24.0 instead of 24.20.0, and the unlike crash's line in `posts.js`. The other 175 differ only in IDs and timestamps |
+| Spec examples remapped to the new captures | 45 replacements, 18 distinct values, none left that isn't in a new capture |
+| By hand against `npm run dev` | Before: `likes`, `comments`, `createdAt` and `_id` in the body were stored. After: all ignored |
+| `lint:spec`, `test:validate`, `test:coverage` | Pass; 170 passed, 0 failed, 19 skipped; 58 of 58 responses, 221 of 221 fields |
+| `lint:prose`, `test:docs`, `cd docs && npm run build` | 0 errors, 16 suggestions, as before; 30 of 30 steps; builds, and the page shows the new sentence |
+
+**Who did what**
+- **Me:** asked for the fix, and tested it by hand before the commit, on a test page that sends the same request to the fixed API and to `main`'s.
+- **Claude Code:** made the fix, ran the cases before and after, checked the other fields by hand, refreshed the captures, remapped the spec, ran the checks, built the test page, and updated the spec, `TESTING.md`, `CHANGELOG.md`, `CLAUDE.md` and this log.

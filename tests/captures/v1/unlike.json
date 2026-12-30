@@ -4,13 +4,13 @@
   "note": "Liking a second time removes the like",
   "request": {
     "method": "PUT",
-    "path": "/api/posts/6aebf463812a1235fe991e83/like",
+    "path": "/api/posts/6b33ff7e579af6eca1e7da79/like",
     "headers": {
       "Authorization": "Bearer <redacted JWT>",
       "Content-Type": "application/json"
     },
     "body": {
-      "userId": "6aebf455812a1235fe991e52"
+      "userId": "6b33ff70579af6eca1e7da48"
     }
   },
   "response": {
@@ -22,10 +22,10 @@
       "status": "ok"
     }
   },
-  "durationMs": 15,
+  "durationMs": 10,
   "serverExited": {
     "code": 1,
     "signal": null
   },
-  "serverLog": "\nError [ERR_HTTP_HEADERS_SENT]: Cannot set headers after they are sent to the client\n    at ServerResponse.setHeader (node:_http_outgoing:684:11)\n    at ServerResponse.header (<repo>/api/node_modules/express/lib/response.js:794:10)\n    at ServerResponse.send (<repo>/api/node_modules/express/lib/response.js:174:12)\n    at ServerResponse.json (<repo>/api/node_modules/express/lib/response.js:278:15)\n    at <repo>/api/routes/posts.js:72:21\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  code: 'ERR_HTTP_HEADERS_SENT'\n}\n\nNode.js v24.20.0"
+  "serverLog": "\nError [ERR_HTTP_HEADERS_SENT]: Cannot set headers after they are sent to the client\n    at ServerResponse.setHeader (node:_http_outgoing:808:11)\n    at ServerResponse.header (<repo>/api/node_modules/express/lib/response.js:794:10)\n    at ServerResponse.send (<repo>/api/node_modules/express/lib/response.js:174:12)\n    at ServerResponse.json (<repo>/api/node_modules/express/lib/response.js:278:15)\n    at <repo>/api/routes/posts.js:75:21\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  code: 'ERR_HTTP_HEADERS_SENT'\n}\n\nNode.js v24.24.0"
 }

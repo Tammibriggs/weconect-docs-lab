@@ -21,44 +21,44 @@
           "followers": [],
           "followings": [],
           "isAdmin": false,
-          "_id": "6aebf455812a1235fe991e50",
+          "_id": "6b33ff70579af6eca1e7da46",
           "username": "alice",
-          "createdAt": "2026-11-05T03:13:25.561Z",
-          "updatedAt": "2026-11-05T03:13:25.561Z",
+          "createdAt": "2026-12-29T18:44:00.389Z",
+          "updatedAt": "2026-12-29T18:44:00.389Z",
           "__v": 0
         },
         {
           "followers": [],
           "followings": [],
           "isAdmin": false,
-          "_id": "6aebf455812a1235fe991e52",
+          "_id": "6b33ff70579af6eca1e7da48",
           "username": "bob",
-          "createdAt": "2026-11-05T03:13:25.894Z",
-          "updatedAt": "2026-11-05T03:13:25.894Z",
+          "createdAt": "2026-12-29T18:44:00.729Z",
+          "updatedAt": "2026-12-29T18:44:00.729Z",
           "__v": 0
         },
         {
           "followers": [],
           "followings": [],
           "isAdmin": false,
-          "_id": "6aebf456812a1235fe991e54",
+          "_id": "6b33ff71579af6eca1e7da4a",
           "username": "carol",
-          "createdAt": "2026-11-05T03:13:26.218Z",
-          "updatedAt": "2026-11-05T03:13:26.218Z",
+          "createdAt": "2026-12-29T18:44:01.044Z",
+          "updatedAt": "2026-12-29T18:44:01.044Z",
           "__v": 0
         },
         {
           "followers": [],
           "followings": [],
           "isAdmin": false,
-          "_id": "6aebf458812a1235fe991e58",
+          "_id": "6b33ff73579af6eca1e7da4e",
           "username": "dave",
-          "createdAt": "2026-11-05T03:13:28.776Z",
-          "updatedAt": "2026-11-05T03:13:28.776Z",
+          "createdAt": "2026-12-29T18:44:03.571Z",
+          "updatedAt": "2026-12-29T18:44:03.571Z",
           "__v": 0
         }
       ]
     }
   },
-  "durationMs": 17
+  "durationMs": 11
 }

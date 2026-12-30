@@ -4,7 +4,7 @@
   "note": "bob can't delete alice's key",
   "request": {
     "method": "DELETE",
-    "path": "/api/keys/6aebf46d812a1235fe991eb0",
+    "path": "/api/keys/6b33ff88579af6eca1e7daa6",
     "headers": {
       "Authorization": "Bearer <redacted JWT>"
     }
@@ -19,5 +19,5 @@
       "message": "API key not found"
     }
   },
-  "durationMs": 18
+  "durationMs": 9
 }

@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: weConect API
-  version: 1.0.0
+  version: 1.0.1
   summary: Profiles, follows, posts, and timelines for the weConect social app.
   description: |
     The weConect API lets your code use weConect as you: read profiles and
@@ -229,10 +229,10 @@ paths:
                   followers: []
                   followings: []
                   isAdmin: false
-                  _id: 6aebf455812a1235fe991e50
+                  _id: 6b33ff70579af6eca1e7da46
                   username: alice
-                  createdAt: '2026-11-05T03:13:25.561Z'
-                  updatedAt: '2026-11-05T03:13:25.561Z'
+                  createdAt: '2026-12-29T18:44:00.389Z'
+                  updatedAt: '2026-12-29T18:44:00.389Z'
                   __v: 0
                   accessToken: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.PAYLOAD.SIGNATURE
         '400':
@@ -301,11 +301,11 @@ paths:
               example:
                 status: ok
                 data:
-                  id: 6aebf46d812a1235fe991eae
+                  id: 6b33ff88579af6eca1e7daa4
                   name: My bot
-                  lastFour: tVnH
+                  lastFour: vU0M
                   scopes: [read, write]
-                  createdAt: '2026-11-05T03:13:49.465Z'
+                  createdAt: '2026-12-29T18:44:24.473Z'
                   lastUsedAt: null
                   key: wck_REDACTED
         '400':
@@ -364,18 +364,18 @@ paths:
               example:
                 status: ok
                 data:
-                  - id: 6aebf46e812a1235fe991eb4
+                  - id: 6b33ff89579af6eca1e7daaa
                     name: Poster
-                    lastFour: 4Wt_
+                    lastFour: e4-u
                     scopes: [write]
-                    createdAt: '2026-11-05T03:13:50.415Z'
+                    createdAt: '2026-12-29T18:44:25.429Z'
                     lastUsedAt: null
-                  - id: 6aebf46d812a1235fe991eae
+                  - id: 6b33ff88579af6eca1e7daa4
                     name: My bot
-                    lastFour: tVnH
+                    lastFour: vU0M
                     scopes: [read, write]
-                    createdAt: '2026-11-05T03:13:49.465Z'
-                    lastUsedAt: '2026-11-05T03:13:58.701Z'
+                    createdAt: '2026-12-29T18:44:24.473Z'
+                    lastUsedAt: '2026-12-29T18:44:33.631Z'
         '401':
           $ref: '#/components/responses/NotAuthenticated'
         '403':
@@ -397,7 +397,7 @@ paths:
           description: The key's `id`, as returned by **List API keys**.
           schema:
             type: string
-          example: 6aebf46d812a1235fe991eae
+          example: 6b33ff88579af6eca1e7daa4
       responses:
         '200':
           description: The key was deleted.
@@ -447,9 +447,9 @@ paths:
                   followers: []
                   followings: []
                   isAdmin: false
-                  _id: 6aebf455812a1235fe991e50
+                  _id: 6b33ff70579af6eca1e7da46
                   username: alice
-                  createdAt: '2026-11-05T03:13:25.561Z'
+                  createdAt: '2026-12-29T18:44:00.389Z'
                   __v: 0
         '401':
           $ref: '#/components/responses/Unauthorized'
@@ -488,9 +488,9 @@ paths:
                   followers: []
                   followings: []
                   isAdmin: false
-                  _id: 6aebf487812a1235fe991f00
+                  _id: 6b33ffa2579af6eca1e7daf6
                   username: erin
-                  createdAt: '2026-11-05T03:14:15.115Z'
+                  createdAt: '2026-12-29T18:44:50.134Z'
                   __v: 0
                   bio: Coffee and code
         '401':
@@ -577,10 +577,10 @@ paths:
                   - followers: []
                     followings: []
                     isAdmin: false
-                    _id: 6aebf455812a1235fe991e50
+                    _id: 6b33ff70579af6eca1e7da46
                     username: alice
-                    createdAt: '2026-11-05T03:13:25.561Z'
-                    updatedAt: '2026-11-05T03:13:25.561Z'
+                    createdAt: '2026-12-29T18:44:00.389Z'
+                    updatedAt: '2026-12-29T18:44:00.389Z'
                     __v: 0
         '401':
           $ref: '#/components/responses/Unauthorized'
@@ -606,7 +606,7 @@ paths:
             schema:
               $ref: '#/components/schemas/UserIdRequest'
             example:
-              userId: 6aebf455812a1235fe991e52
+              userId: 6b33ff70579af6eca1e7da48
       responses:
         '200':
           description: The current user now follows the user.
@@ -709,7 +709,7 @@ paths:
             schema:
               $ref: '#/components/schemas/UserIdRequest'
             example:
-              userId: 6aebf455812a1235fe991e52
+              userId: 6b33ff70579af6eca1e7da48
       responses:
         '200':
           description: The current user no longer follows the user.
@@ -802,6 +802,9 @@ paths:
         Creates a post as the current user. `userId` must be the current
         user's ID.
 
+        The API stores only `userId`, `desc`, and `img`, and ignores other
+        fields in the body, such as `likes`.
+
         **Scope:** `write`
       requestBody:
         required: true
@@ -813,12 +816,12 @@ paths:
               text:
                 summary: Text only
                 value:
-                  userId: 6aebf455812a1235fe991e50
+                  userId: 6b33ff70579af6eca1e7da46
                   desc: Hello from Alice
               withImage:
                 summary: With an image
                 value:
-                  userId: 6aebf455812a1235fe991e50
+                  userId: 6b33ff70579af6eca1e7da46
                   desc: A photo
                   img:
                     url: https://example.com/photo.jpg
@@ -835,14 +838,14 @@ paths:
                 data:
                   likes: []
                   comments: []
-                  _id: 6aebf463812a1235fe991e85
-                  userId: 6aebf455812a1235fe991e50
+                  _id: 6b33ff7e579af6eca1e7da7b
+                  userId: 6b33ff70579af6eca1e7da46
                   desc: A photo
                   img:
                     url: https://example.com/photo.jpg
                     filename: photo.jpg
-                  createdAt: '2026-11-05T03:13:39.943Z'
-                  updatedAt: '2026-11-05T03:13:39.943Z'
+                  createdAt: '2026-12-29T18:44:14.688Z'
+                  updatedAt: '2026-12-29T18:44:14.688Z'
                   __v: 0
         '400':
           $ref: '#/components/responses/InvalidJson'
@@ -899,7 +902,7 @@ paths:
           description: The user's ID. The endpoint accepts any string, and returns an empty list for an unknown ID.
           schema:
             type: string
-          example: 6aebf455812a1235fe991e52
+          example: 6b33ff70579af6eca1e7da48
       responses:
         '200':
           description: |
@@ -914,11 +917,11 @@ paths:
                 data:
                   - likes: []
                     comments: []
-                    _id: 6aebf464812a1235fe991e87
-                    userId: 6aebf455812a1235fe991e52
+                    _id: 6b33ff7e579af6eca1e7da7d
+                    userId: 6b33ff70579af6eca1e7da48
                     desc: Hello from Bob
-                    createdAt: '2026-11-05T03:13:40.257Z'
-                    updatedAt: '2026-11-05T03:13:40.257Z'
+                    createdAt: '2026-12-29T18:44:15.000Z'
+                    updatedAt: '2026-12-29T18:44:15.000Z'
                     __v: 0
         '401':
           $ref: '#/components/responses/Unauthorized'
@@ -944,7 +947,7 @@ paths:
           description: The post's ID.
           schema:
             $ref: '#/components/schemas/ObjectId'
-          example: 6aebf463812a1235fe991e85
+          example: 6b33ff7e579af6eca1e7da7b
       responses:
         '200':
           description: The post was deleted.
@@ -1030,19 +1033,19 @@ paths:
                 data:
                   - likes: []
                     comments: []
-                    _id: 6aebf463812a1235fe991e83
-                    userId: 6aebf455812a1235fe991e50
+                    _id: 6b33ff7e579af6eca1e7da79
+                    userId: 6b33ff70579af6eca1e7da46
                     desc: Hello from Alice
-                    createdAt: '2026-11-05T03:13:39.623Z'
-                    updatedAt: '2026-11-05T03:13:39.623Z'
+                    createdAt: '2026-12-29T18:44:14.370Z'
+                    updatedAt: '2026-12-29T18:44:14.370Z'
                     __v: 0
                   - likes: []
                     comments: []
-                    _id: 6aebf464812a1235fe991e87
-                    userId: 6aebf455812a1235fe991e52
+                    _id: 6b33ff7e579af6eca1e7da7d
+                    userId: 6b33ff70579af6eca1e7da48
                     desc: Hello from Bob
-                    createdAt: '2026-11-05T03:13:40.257Z'
-                    updatedAt: '2026-11-05T03:13:40.257Z'
+                    createdAt: '2026-12-29T18:44:15.000Z'
+                    updatedAt: '2026-12-29T18:44:15.000Z'
                     __v: 0
         '401':
           $ref: '#/components/responses/Unauthorized'
@@ -1154,7 +1157,7 @@ components:
       description: The user's ID, as returned in `_id`.
       schema:
         $ref: '#/components/schemas/ObjectId'
-      example: 6aebf487812a1235fe991f00
+      example: 6b33ffa2579af6eca1e7daf6
     PostId:
       name: postId
       in: path
@@ -1162,7 +1165,7 @@ components:
       description: The post's ID, as returned in `_id`.
       schema:
         $ref: '#/components/schemas/ObjectId'
-      example: 6aebf463812a1235fe991e83
+      example: 6b33ff7e579af6eca1e7da79
 
   examples:
     InvalidJsonPage:

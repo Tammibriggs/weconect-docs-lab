@@ -3,7 +3,7 @@
   "group": "Like a post",
   "request": {
     "method": "PUT",
-    "path": "/api/posts/6aebf472812a1235fe991ecb/like",
+    "path": "/api/posts/6b33ff8d579af6eca1e7dac1/like",
     "headers": {
       "Authorization": "Bearer <redacted API key>",
       "Content-Type": "application/json"
@@ -20,5 +20,5 @@
       "message": "This API key doesn't have the 'write' scope"
     }
   },
-  "durationMs": 7
+  "durationMs": 6
 }

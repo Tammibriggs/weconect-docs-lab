@@ -1,7 +1,7 @@
 {
   "name": "post_create_preset_likes",
   "group": "Create a post",
-  "note": "Can the client set fields it shouldn't, such as likes?",
+  "note": "Fixed in 1.0.1: likes in the body is ignored; it was saved before (finding 3)",
   "request": {
     "method": "POST",
     "path": "/api/posts",
@@ -10,10 +10,10 @@
       "Content-Type": "application/json"
     },
     "body": {
-      "userId": "6aebf455812a1235fe991e50",
+      "userId": "6b33ff70579af6eca1e7da46",
       "desc": "Already liked",
       "likes": [
-        "6aebf456812a1235fe991e54"
+        "6b33ff71579af6eca1e7da4a"
       ]
     }
   },
@@ -25,18 +25,16 @@
     "body": {
       "status": "ok",
       "data": {
-        "likes": [
-          "6aebf456812a1235fe991e54"
-        ],
+        "likes": [],
         "comments": [],
-        "_id": "6aebf465812a1235fe991e8b",
-        "userId": "6aebf455812a1235fe991e50",
+        "_id": "6b33ff80579af6eca1e7da81",
+        "userId": "6b33ff70579af6eca1e7da46",
         "desc": "Already liked",
-        "createdAt": "2026-11-05T03:13:41.815Z",
-        "updatedAt": "2026-11-05T03:13:41.815Z",
+        "createdAt": "2026-12-29T18:44:16.549Z",
+        "updatedAt": "2026-12-29T18:44:16.549Z",
         "__v": 0
       }
     }
   },
-  "durationMs": 15
+  "durationMs": 9
 }

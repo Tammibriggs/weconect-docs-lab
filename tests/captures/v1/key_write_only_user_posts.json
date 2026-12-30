@@ -3,7 +3,7 @@
   "group": "List a user's posts",
   "request": {
     "method": "GET",
-    "path": "/api/posts/6aebf455812a1235fe991e52",
+    "path": "/api/posts/6b33ff70579af6eca1e7da48",
     "headers": {
       "Authorization": "Bearer <redacted API key>"
     }
@@ -18,5 +18,5 @@
       "message": "This API key doesn't have the 'read' scope"
     }
   },
-  "durationMs": 11
+  "durationMs": 16
 }

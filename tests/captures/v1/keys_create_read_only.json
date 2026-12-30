@@ -23,17 +23,17 @@
     "body": {
       "status": "ok",
       "data": {
-        "id": "6aebf46d812a1235fe991eb0",
+        "id": "6b33ff88579af6eca1e7daa6",
         "name": "Dashboard",
-        "lastFour": "4GR3",
+        "lastFour": "HWgd",
         "scopes": [
           "read"
         ],
-        "createdAt": "2026-11-05T03:13:49.787Z",
+        "createdAt": "2026-12-29T18:44:24.798Z",
         "lastUsedAt": null,
         "key": "<redacted API key>"
       }
     }
   },
-  "durationMs": 18
+  "durationMs": 21
 }

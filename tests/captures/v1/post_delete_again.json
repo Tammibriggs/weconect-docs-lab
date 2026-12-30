@@ -3,7 +3,7 @@
   "group": "Delete a post",
   "request": {
     "method": "DELETE",
-    "path": "/api/posts/6aebf463812a1235fe991e85",
+    "path": "/api/posts/6b33ff7e579af6eca1e7da7b",
     "headers": {
       "Authorization": "Bearer <redacted JWT>"
     }
@@ -15,5 +15,5 @@
     },
     "body": {}
   },
-  "durationMs": 13
+  "durationMs": 9
 }
